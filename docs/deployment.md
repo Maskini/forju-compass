@@ -46,6 +46,10 @@ it; a key on the laptop does not configure Render.
 Optional server-only configuration:
 - OPENAI_CHAT_MODEL: keep the priced model from `.env.example`; other overrides fail closed.
 - COMPASS_AI_DAILY_BUDGET_USD: conservative daily single-host allowance (default $0.25).
+- COMPASS_BUDGET_STORE: `sqlite` by default; `supabase` only after installing the
+  migration in the existing project. See [persistent budget setup](persistent-budget.md).
+  Render Free's temporary SQLite counter resets with the filesystem; do not call
+  it a durable cap. Remote mode fails closed before any paid call.
 - RESEND_API_KEY, FEEDBACK_FROM_EMAIL, FEEDBACK_TO_EMAIL: feedback delivery.
 - FEEDBACK_IP_HEADER: only a header the hosting proxy reliably overwrites.
 - KNOWLEDGE_FEEDBACK_DIR: requires durable private storage; omit on free Render.

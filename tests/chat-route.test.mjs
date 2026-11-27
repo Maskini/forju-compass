@@ -13,6 +13,8 @@ import * as visitorGuidance from '../lib/visitor-guidance.ts';
 import * as workshopGuide from '../lib/workshop-guide.ts';
 import * as conversation from '../lib/conversation.ts';
 import * as offerFollowUp from '../lib/offer-follow-up.ts';
+import * as websiteReply from '../lib/website-reply.ts';
+import * as forjuVoice from '../lib/forju-voice.ts';
 
 const catalog = JSON.parse(readFileSync(new URL('../knowledge/catalog.json',import.meta.url),'utf8'));
 const knowledgeModule = {};
@@ -20,11 +22,13 @@ const knowledgeCode = ts.transpileModule(readFileSync(new URL('../lib/knowledge.
 new Function('require','exports',knowledgeCode)(id=>id==='minisearch'?MiniSearch:catalog,knowledgeModule);
 
 const compiled = ts.transpileModule(readFileSync(new URL('../app/api/chat/route.ts',import.meta.url),'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-function setup(options={}) {
-  const assistant=assistantHarness(catalog,options);
-  const modules={"@/lib/server/request-body.mjs":requestBody,"@/lib/visitor-guidance":visitorGuidance,"@/lib/workshop-guide":workshopGuide,"@/lib/visitor-enquiry":{visitorEnquiry},"@/lib/dialogue":{guidedReply,isGuidedPrompt},"@/lib/conversation":conversation,"@/lib/server/ai-limit":{takeAiRequest:()=>0},'@/lib/server/assistant':assistant,'next/server':{NextResponse:Response},'@/lib/chat':chat,'@/lib/knowledge':knowledgeModule};
+function setup(options={},rows=catalog) {
+  const assistant=assistantHarness(rows,options);
+  const activeKnowledge=rows===catalog?knowledgeModule:{};
+  if(rows!==catalog)new Function('require','exports',knowledgeCode)(id=>id==='minisearch'?MiniSearch:rows,activeKnowledge);
+  const modules={"@/lib/server/request-body.mjs":requestBody,"@/lib/visitor-guidance":visitorGuidance,"@/lib/workshop-guide":workshopGuide,"@/lib/visitor-enquiry":{visitorEnquiry},"@/lib/dialogue":{guidedReply,isGuidedPrompt},"@/lib/conversation":conversation,"@/lib/server/ai-limit":{takeAiRequest:()=>0},'@/lib/server/assistant':assistant,'next/server':{NextResponse:Response},'@/lib/chat':chat,'@/lib/knowledge':activeKnowledge};
   const exports={};
-  new Function('require','exports',compiled)((id)=>id==='@/lib/offer-follow-up'?offerFollowUp:modules[id],exports);
+  new Function('require','exports',compiled)((id)=>id==='@/lib/website-reply'?websiteReply:id==='@/lib/forju-voice'?forjuVoice:id==='@/lib/offer-follow-up'?offerFollowUp:modules[id],exports);
   // Existing catalog-mode assertions intentionally still require zero AI calls.
   return {POST:exports.POST,calls:{embeddings:assistant.calls.embeddings,responses:assistant.calls.responses}};
 }
@@ -709,4 +713,18 @@ test('a correction to monthly availability retains volunteering but not a new wo
  const h=setup();const body=await (await h.POST(request({message:'Actually I only have 3 hours per month.',topic:'ehrenamt',history}))).json();assert.match(body.answer,/higher than your available time/);
  const other=await (await h.POST(request({message:'I want a workshop for my class for two hours per month.',topic:'ehrenamt',history}))).json();assert.doesNotMatch(other.answer,/smaller task/);
  }finally{if(mode===undefined)delete process.env.COMPASS_LOCAL_ONLY;else process.env.COMPASS_LOCAL_ONLY=mode}
+});
+
+
+test('an automatic source change reaches /api/chat and its local contact follow-up without stale derived facts',async()=>{
+ const dePage={title:'Ressourcen',url:'https://forju.at/de/services/ressourcen',passages:[{heading:'Anfragen',text:'Unsere synthetische Testseite nennt testkontakt@example.test für Geräteanfragen. Verfügbarkeit und Kosten müsst ihr dort erfragen.'}],links:[]};
+ const enPage={...dePage,title:'Resources',url:'https://forju.at/en/services/ressourcen',passages:[{heading:'Requests',text:'Our synthetic test page lists testkontakt@example.test for equipment requests. Ask this contact about availability and costs.'}]};
+ const rows=catalog.map(r=>r.id==='ressourcen'?{...r,automaticWebsite:true,websiteDe:dePage,websiteEn:enPage,content:dePage.passages[0].text,contentEn:enPage.passages[0].text,booking:undefined,pricing:undefined,visitorAnswers:undefined}:r);
+ const {POST}=setup({},rows);
+ for(const [lang,message,follow] of [['de','Kann unsere Klasse etwas für Luftqualität ausleihen?','Und wie fragen wir das an?'],['en','Can our class borrow a sensor for air quality?','Who should we contact?']]){
+  const first=await(await POST(new Request('http://localhost/api/chat',{method:'POST',headers:{'accept-language':lang},body:JSON.stringify({message,history:[]})}))).json();
+  assert.match(first.answer,/testkontakt@example.test/);assert.doesNotMatch(first.answer,/office@forju.at/);assert.equal(first.topic,'ressourcen');
+  const answer=await(await POST(new Request('http://localhost/api/chat',{method:'POST',headers:{'accept-language':lang},body:JSON.stringify({message:follow,topic:first.topic,history:[{role:'user',content:message},{role:'assistant',content:first.answer}]})}))).json();
+  assert.match(answer.answer,/testkontakt@example.test/);assert.equal(answer.sources[0].url,lang==='en'?enPage.url:dePage.url);
+ }
 });

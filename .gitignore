@@ -50,3 +50,5 @@ next-env.d.ts
 /tools/knowledge-checks/node_modules/
 /tools/knowledge-checks/__pycache__/
 /tools/semantic-checks/node_modules
+
+/tools/budget-checks/node_modules/

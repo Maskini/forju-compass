@@ -75,7 +75,7 @@ test('the real five-reference project answer validates and streams without losin
 test('only public records enter the bounded model context; internal sources are excluded',()=>{
  const bad={...catalog[0],id:'internal',page:4,sourceUrl:'https://forju.at/de/internal'};
  const sources=evidencePack([...catalog,bad,{...bad,page:0,sourceUrl:'https://evil.example/data'},{...bad,page:0,kind:'strategy'}],'de');
- assert.ok(!sources.some(s=>s.id==='internal'));assert.equal(sources.length,46);
+ assert.ok(!sources.some(s=>s.id==='internal'));assert.deepEqual(new Set(sources.map(s=>s.url)),new Set(catalog.filter(r=>r.active).map(r=>r.sourceUrl)));
  for(const language of ['de','en']){
   const body=assistantRequest({message:'Hello',history:[]},language,evidencePack(catalog,language));
   assert.ok(body);assert.ok(Buffer.byteLength(JSON.stringify(body))<=MAX_INPUT_BYTES);assert.equal(body.store,false);assert.equal(body.model,MODEL);assert.equal(body.tools,undefined);

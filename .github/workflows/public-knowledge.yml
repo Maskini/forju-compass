@@ -1,0 +1,50 @@
+name: Publish checked public ForJu knowledge
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-knowledge-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPASS_LOCAL_ONLY: 'true'
+      COMPASS_EMBED_ORIGINS: https://forju.at,https://www.forju.at
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm ci --include=dev
+      - run: npm ci --prefix tools/knowledge-checks
+      - name: Fetch public pages, validate and prepare catalog
+        run: npm run knowledge:sync
+      - id: diff
+        run: |
+          if ! git diff --quiet -- knowledge/; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prove updated catalog works before publication
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run test:knowledge
+          npm test
+          npm run lint
+          npm run build
+      - name: Publish checked catalog to existing Render deployment
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name 'ForJu knowledge sync'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add knowledge/catalog.json knowledge/public-sources.json knowledge/website-sync.json
+          git commit -m 'knowledge: synchronize validated public ForJu pages'
+          git push origin HEAD:main
+      # No provider keys, API inference, visitor data, third-party crawl service,
+      # cache or stored artifacts. A concurrent human push fails safely; next run retries.

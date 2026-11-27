@@ -14,6 +14,6 @@ test('health separates application liveness from unavailable AI without making a
   assert.doesNotMatch(JSON.stringify(value),/never-public|private@example/);
  }
 });
-test('health detects unusable quota storage and does not claim unconfigured mail can send',async()=>{
- const response=health('budget-unavailable',false);assert.equal(response.status,503);assert.equal((await response.json()).projectDelivery,'unavailable');
+test('unusable quota storage disables AI without triggering a host restart that resets counters',async()=>{
+ const response=health('budget-unavailable',false);assert.equal(response.status,200);const body=await response.json();assert.equal(body.assistant.state,'budget-unavailable');assert.equal(body.projectDelivery,'unavailable');
 });

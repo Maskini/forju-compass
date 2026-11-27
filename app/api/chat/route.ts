@@ -9,6 +9,8 @@ import { takeAiRequest } from "@/lib/server/ai-limit";
 import {answerWithAssistant} from "@/lib/server/assistant";
 import { NextResponse } from "next/server";
 import { parseChatRequest } from "@/lib/chat";
+import {forjuVoice} from "@/lib/forju-voice";
+import {websiteReply} from "@/lib/website-reply";
 
 import { visitorTopic, knowledgeCatalog, localKnowledge, selectCatalogKnowledge } from "@/lib/knowledge";
 
@@ -76,6 +78,7 @@ async function handleChat(request: Request,onText?:(text:string)=>void) {
     ? (en ? `Thanks for the correction, ${introduction.name}.` : `Danke für die Korrektur, ${introduction.name}.`)
     : (en ? `Nice to meet you, ${introduction.name}!` : `Schön, dich kennenzulernen, ${introduction.name}!`) : "";
   function reply(body: {answer:string; [key:string]:unknown}) {
+    if(body.mode==="library" && body.exactExcerpt!==true)body={...body,answer:forjuVoice(body.answer,en)};
     // Keep the substantive request after an introduction, including its sources.
     // An editable email draft must remain transferable without a chat preamble.
     return NextResponse.json({...body,...(ai.status!=="local"?{limited:true}:{}), ...((introduction?.name ?? previousName) ? {visitorName:introduction?.name ?? previousName} : {}), ...(preferredLanguage ? {preferredLanguage} : {}), ...(introduction?.rest && body.mode !== "draft" ? {answer:acknowledgment+"\n\n"+body.answer} : {})}, {headers:{"X-Compass-Answer-Mode":ai.status === "local" ? "local" : "fallback", "X-Compass-Fallback":ai.status, "Cache-Control":"no-store"}});
@@ -99,6 +102,16 @@ async function handleChat(request: Request,onText?:(text:string)=>void) {
       : (en ? "What did I miss? Tell me which part you still need help with, or contact the ForJu team directly." : "Welcher Teil deiner Frage ist noch offen? Sag mir, was dir fehlt, oder frag direkt beim ForJu-Team nach.");
     return reply({mode:"conversation", answer, sources:[], suggestions:[team], topic:wrong ? undefined : prior?.id});
   }
+  // An updated source replaces older derived contact/offer answers. Preserve
+  // greetings, identity and visitor-authored inquiry handling.
+  const explicitTopic=visitorTopic(message);
+  const refersBack=!!prior&&!explicitTopic&&/^(und |and |how |wie |what about|was ist mit|who |an wen|is it|ist das|wann |when )/i.test(message);
+  const selected=explicitTopic ?? (refersBack?prior?.id:selectCatalogKnowledge(localKnowledge(message),message)[0]?.id);
+  const websiteRecord=knowledgeCatalog.find(r=>r.id===selected);
+  const isInquiry=/formulierung|schreib.{0,20}(nachricht|mail|anfrage)|write.{0,20}(message|email|enquiry)|draft/i.test(raw);
+  const website=(!isInquiry&&!nameRecall(raw)&&!(introduction&&!introduction.rest)&&!isGuidedPrompt(raw)&&!conversationalReply(parsed.message,englishUI,preferredLanguage)&&!unsupportedAdvice(message,en))
+    ? websiteReply(websiteRecord,message,en):null;
+  if(website)return reply(website);
   const partnerContact = /partnerschaft|kooperation|partnership|cooperation/i.test(message)
     && /contact|who (?:do|should|can|is)|ansprech|kontakt|an wen/i.test(message);
   if (partnerContact || wantsTeam(message)) {

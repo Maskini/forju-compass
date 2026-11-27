@@ -6,7 +6,7 @@ export function assistantHarness(catalog,{answer,status='completed',providerErro
  const calls={embeddings:[],responses:[],reservations:[],settlements:[]};
  class OpenAI { responses={create:async(body)=>{calls.responses.push(body);if(providerError)throw providerError;return {status,output_text:answer,usage,service_tier:'default'}}}; }
  const modules={'server-only':{},openai:{default:OpenAI},'node:fs':{mkdirSync:()=>{}},'node:path':{dirname:()=>'',resolve:()=>'/isolated-test'},
-  '@/lib/knowledge':{knowledgeCatalog:catalog},'@/lib/assistant':policy,'./assistant-budget.mjs':{reservationMicros:()=>100,openAssistantBudget:()=>({snapshot:()=>({usedMicros:budgetAllowed?0:1000000}),settle:(...args)=>{calls.settlements.push(args);return true},reserve:(...args)=>{calls.reservations.push(args);return budgetAllowed?{id:'test-reservation',day:'2026-11-10'}:false}})}};
+  '@/lib/knowledge':{knowledgeCatalog:catalog},'@/lib/assistant':policy,'./persistent-budget.mjs':{openPersistentBudget:()=>{throw Error('Remote store is not enabled in this fixture')}},'./assistant-budget.mjs':{reservationMicros:()=>100,openAssistantBudget:()=>({snapshot:()=>({usedMicros:budgetAllowed?0:1000000}),settle:(...args)=>{calls.settlements.push(args);return true},reserve:(...args)=>{calls.reservations.push(args);return budgetAllowed?{id:'test-reservation',day:'2026-11-10'}:false}})}};
  const exports={};new Function('require','exports',code)(id=>{if(!(id in modules))throw Error(id);return modules[id]},exports);
  return {...exports,calls};
 }

@@ -23,7 +23,9 @@
     "check:responses": "npm run lint && npm test && npm run build && npm run eval:conversation && npm run eval:followups && npm run eval:knowledge && npm run test:visitors",
     "benchmark:local": "node tools/local-model-checks/benchmark.mjs",
     "test:memory": "npm test && npm run lint && npm run build && node tools/visitor-checks/memory-run.mjs",
-    "test:streaming": "npm run build && COMPASS_STREAMING_CHECK=true node tools/visitor-checks/memory-run.mjs"
+    "test:streaming": "npm run build && COMPASS_STREAMING_CHECK=true node tools/visitor-checks/memory-run.mjs",
+    "knowledge:sync": "node tools/knowledge-checks/sync.mjs",
+    "test:budget": "npm --prefix tools/budget-checks test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

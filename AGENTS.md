@@ -18,8 +18,9 @@ ForJu Compass is an AI knowledge assistant being developed as a prototype for Fo
 ## Stack and commands
 
 Next.js App Router, React, TypeScript, CSS/Tailwind, Node.js 24, npm lockfile.
-Server API routes use OpenAI for embeddings/answers, Supabase for vector retrieval,
-and Resend for feedback. No application authentication is currently implemented.
+The live answer path uses OpenAI with the tracked public catalog and a local
+catalog fallback. Supabase is optional for the persistent anonymous budget ledger;
+legacy vector import is not required for current answers. Resend handles feedback. No application authentication is currently implemented.
 
 - `npm ci`: install locked dependencies.
 - `npm run dev`: localhost development.
@@ -30,7 +31,7 @@ and Resend for feedback. No application authentication is currently implemented.
 - `npm start`: production server; respects the host's PORT environment variable.
 
 Render uses a free Node Web Service described in `render.yaml`, with automatic
-builds from private GitHub `main`. Read `docs/deployment.md` before publishing.
+builds from GitHub `main` (this repository is public). Read `docs/deployment.md` before publishing.
 Knowledge import scripts write to Supabase: do not run them casually or against
 production without confirming the intended dataset.
 

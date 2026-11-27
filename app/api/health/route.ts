@@ -6,7 +6,7 @@ export const dynamic="force-dynamic";
 // exhausted allowance cannot cause the host to restart and reset its ledger.
 export function GET(){
   const assistant=assistantAvailability();
-  return Response.json({status:assistant.state==="budget-unavailable"?"unhealthy":"alive",assistant,
+  return Response.json({status:"alive",assistant,
     projectDelivery:projectMailConfig()?"configured-not-verified":"unavailable"},
-    {status:assistant.state==="budget-unavailable"?503:200,headers:{"Cache-Control":"no-store"}});
+    {status:200,headers:{"Cache-Control":"no-store"}});
 }

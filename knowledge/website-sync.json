@@ -1,0 +1,234 @@
+{
+  "https://forju.at/de": {
+    "hash": "57e2fdb3d9f201392b9ed606aa42aec40506392fe425974596208c605a8a0e31",
+    "characters": 2178
+  },
+  "https://forju.at/en": {
+    "hash": "6512dd6b443dc7bc2e112f84d64246da26de82b10685e29fc2acfc3844986aea",
+    "characters": 1907
+  },
+  "https://forju.at/de/barrierefreiheit": {
+    "hash": "f7d13b81c6ee9d4f084b1a8adac9d208a16c4dd5529b0d04d199887e5a49d5a6",
+    "characters": 3168
+  },
+  "https://forju.at/en/barrierefreiheit": {
+    "hash": "529deb5b9565aa1c5f195c04d9f061a8e2923374b6843d4e2ffc6a220e6f91f2",
+    "characters": 2871
+  },
+  "https://forju.at/de/datenschutz": {
+    "hash": "7e32b6992960f0e9bbbdecabac3974eac52bce0f0ddc3717aa811bbed69b2f8b",
+    "characters": 2884
+  },
+  "https://forju.at/en/datenschutz": {
+    "hash": "8715480c517c58d1d11dc75d5f186c0c50e421a9667a3d9d0c7af1af70ccca3e",
+    "characters": 2521
+  },
+  "https://forju.at/de/impressum": {
+    "hash": "462b72f9b4a8171c10ade5f30c1933a0e700a9b7b2b5c24583032a11f38cdf6b",
+    "characters": 1774
+  },
+  "https://forju.at/en/impressum": {
+    "hash": "b266e7ea80e2af3850212c0197ffc2301cab56ca5e4ee9fc256f46896bfb7b7c",
+    "characters": 1749
+  },
+  "https://forju.at/de/kontakt": {
+    "hash": "09c1c2f30e64ca5c70113cf5b52d030732de2283805ebae5bcb891207fdbc8e2",
+    "characters": 663
+  },
+  "https://forju.at/en/kontakt": {
+    "hash": "fd2d36040f8bb1f7fe5e7de4ede0e6ed515a3b6a1c34a1636ffdb515465e5643",
+    "characters": 538
+  },
+  "https://forju.at/de/kontakt?intent=mitglied": {
+    "hash": "07d212046fc59d34bec9b9b9056bf7d555608b8b53504b5def2cae77bfb4c9ad",
+    "characters": 505
+  },
+  "https://forju.at/en/kontakt?intent=mitglied": {
+    "hash": "5a5ef51be9be55828c8063f947e35a0b278eb55d58a159d9af76d0fbc9949fd3",
+    "characters": 433
+  },
+  "https://forju.at/de/kontakt?intent=partner": {
+    "hash": "0d547ab9da9803c2b4b67ac793e670ad99a4e81169b909612382bc22a0463cba",
+    "characters": 576
+  },
+  "https://forju.at/en/kontakt?intent=partner": {
+    "hash": "e37d408540441aaf4788c34aedf788fb844216ed54a13f8fa336b0b6aeb2074f",
+    "characters": 462
+  },
+  "https://forju.at/de/kontakt?intent=projekt": {
+    "hash": "9c0e7b9aafcbfe729d16b5305d547fbf218c4a5d46e1a428c4ba663dc134a7f2",
+    "characters": 504
+  },
+  "https://forju.at/en/kontakt?intent=projekt": {
+    "hash": "37f5612899e899148d5d1a4f7d19d125087c82083a1275e2e33bd6059f2fe85f",
+    "characters": 404
+  },
+  "https://forju.at/de/kontakt?intent=service&thema=connections": {
+    "hash": "c561d7a8cd61523aa49df4969eeedd7acb664eaedfe4b1b9aad03da22cd47296",
+    "characters": 515
+  },
+  "https://forju.at/en/kontakt?intent=service&thema=connections": {
+    "hash": "d033e6c80ef1e3404c71197b44ec54873686efe0fbed9e181a7201f121893c04",
+    "characters": 444
+  },
+  "https://forju.at/de/kontakt?intent=service&thema=finanziell": {
+    "hash": "29e9e7d0ddfcab6860ea6ef1155d9985f54b9d96c5667233f299b07e1fbe9a80",
+    "characters": 506
+  },
+  "https://forju.at/en/kontakt?intent=service&thema=finanziell": {
+    "hash": "450d38f6c894c3ffdb652a4ea1ea45b6beb62d8e2e620d1b90f71bcb9e256fe4",
+    "characters": 425
+  },
+  "https://forju.at/de/kontakt?intent=service&thema=know-how": {
+    "hash": "bdad6887ce068de7395dafaaf6a3fddd06325ac32b2ecc51026e8096848989ec",
+    "characters": 524
+  },
+  "https://forju.at/en/kontakt?intent=service&thema=know-how": {
+    "hash": "5184d4be00d53a3227fdddbaa52049300c73a061e3fbd1f0978734c0f7c9c302",
+    "characters": 435
+  },
+  "https://forju.at/de/kontakt?intent=service&thema=ressourcen": {
+    "hash": "be5246f55bfc2116ea2a7562f333c7b8dddc0db903f3ecac538015c603c57f95",
+    "characters": 511
+  },
+  "https://forju.at/en/kontakt?intent=service&thema=ressourcen": {
+    "hash": "287521bfe732f43cbd17093e1b088e6cf0db7c3aa0b2717f5d601c442b0926b8",
+    "characters": 447
+  },
+  "https://forju.at/de/partner": {
+    "hash": "ba8fd0369ac9dae4ff21e472dbf0894978f5e2390e1bc1f98a60170d62f4ebff",
+    "characters": 893
+  },
+  "https://forju.at/en/partner": {
+    "hash": "a8744ccec5a4a0de969c67a9906a82d148bd7e6c640a00b8953171c254f881a8",
+    "characters": 838
+  },
+  "https://forju.at/de/projects": {
+    "hash": "3ef18d6811cae4a66dbdfb315ba06a4ad2fa5c939be6fce330a10daa89b89eff",
+    "characters": 2108
+  },
+  "https://forju.at/en/projects": {
+    "hash": "25491d1f2436ed9277052cd31e5755836b223aca17d4a3a90a78ef371b34f64b",
+    "characters": 1962
+  },
+  "https://forju.at/de/projects/forju-partnerpool": {
+    "hash": "7ede2fd8afc628fd90ba726519f49a84fe74c3200c3e60399644adc1d127a2ed",
+    "characters": 1156
+  },
+  "https://forju.at/en/projects/forju-partnerpool": {
+    "hash": "753a482c3d55a24836a91761cd621144b99b367efcce8defe5b6b0659201e32a",
+    "characters": 1074
+  },
+  "https://forju.at/de/projects/interdisziplinares-expert-innenboard": {
+    "hash": "0cad74cd010526e4733386c65ece786427aca7da86ad6b28602cc003b0487904",
+    "characters": 1327
+  },
+  "https://forju.at/en/projects/interdisziplinares-expert-innenboard": {
+    "hash": "3e5fdf46f8d0ede66ff2e2287b81c99a6eb734ab9d514fe9c62debe59a42f6b3",
+    "characters": 1238
+  },
+  "https://forju.at/de/projects/networking-events": {
+    "hash": "3bce267e030cdcd3b9c5d8d0e6d4eb737f5a53fc3f274547443a7549fecfb3e9",
+    "characters": 518
+  },
+  "https://forju.at/en/projects/networking-events": {
+    "hash": "b586ec7187d94b10388a4149ad7b1b2b4d249ab86a37d6e5ba2e6a3542e70789",
+    "characters": 464
+  },
+  "https://forju.at/de/projects/podcast": {
+    "hash": "69ee0f4d7cd435614390eb2df30f858aa2b0ab5702af2cf05f16ea089872a803",
+    "characters": 673
+  },
+  "https://forju.at/en/projects/podcast": {
+    "hash": "50f15f84683c23019956baecba43c7dfe1de0a07f0dfb32070e3ae8aa1c7afff",
+    "characters": 594
+  },
+  "https://forju.at/de/projects/podiumsdiskussionen": {
+    "hash": "ac57822b12dba59bb3bd3da2be255bf5d4ce3a88eccbd1612034e08df624fce8",
+    "characters": 721
+  },
+  "https://forju.at/en/projects/podiumsdiskussionen": {
+    "hash": "4f022588f0d5bfc020b14a8a70137e700662dd9d6efd64baae10cbe507524fd4",
+    "characters": 626
+  },
+  "https://forju.at/de/projects/schulworkshops": {
+    "hash": "be8f08129abe4f580962c3cd97fc32fde19f188ee7c95a63bdadbc366de25eb3",
+    "characters": 5528
+  },
+  "https://forju.at/en/projects/schulworkshops": {
+    "hash": "7ddb402e635e7ff2a3ef097ab41167076a134b6b41e58492ddfad451a1373408",
+    "characters": 5379
+  },
+  "https://forju.at/de/projects/science-beratung": {
+    "hash": "3b7b3f5bbffd9f9823efbc4f22ee71225b9029f6e3af71a9c2db77bb819a9ff9",
+    "characters": 420
+  },
+  "https://forju.at/en/projects/science-beratung": {
+    "hash": "1d13690e5606d1125d69d66e3688746ac0be83c2e141b85a43cae9823b031354",
+    "characters": 386
+  },
+  "https://forju.at/de/projects/seminare": {
+    "hash": "3b710ec5e730b15e75492b0c3892677f2922fb5b39247b13dec23cea3cea0e07",
+    "characters": 631
+  },
+  "https://forju.at/en/projects/seminare": {
+    "hash": "9308423852a40ba7456a052c7c365bc05b5806655c6a4f98b781838cb93ecfcc",
+    "characters": 578
+  },
+  "https://forju.at/de/projects/wissensbase": {
+    "hash": "fc8fd47eab95c120e45f2c1d5e55c631498bbe527ffc3618086e1b369a3c900c",
+    "characters": 691
+  },
+  "https://forju.at/en/projects/wissensbase": {
+    "hash": "f0b29ba820552109a45aad3bf41c3c26164d35fc003819aba93ce14d6c36ca3b",
+    "characters": 616
+  },
+  "https://forju.at/de/services/connections": {
+    "hash": "774362205faf23557583bb3336d4cfacf9884fc40aac96f3814102145ae63085",
+    "characters": 1691
+  },
+  "https://forju.at/en/services/connections": {
+    "hash": "2c5fc8e2efb26fb24c5839e2f59a787b4812f8c6b854542475bb08e6f51fd461",
+    "characters": 1530
+  },
+  "https://forju.at/de/services/finanziell": {
+    "hash": "59bf5858cea5ed0002e0daa401d3c6d069b757c5d8db02c3716a7aff3f1ac1dd",
+    "characters": 947
+  },
+  "https://forju.at/en/services/finanziell": {
+    "hash": "5880b593c49cf7c3f406684cf4d06e61d1fd3fcf3a0c6a8b3e6fee8716c85898",
+    "characters": 934
+  },
+  "https://forju.at/de/services/know-how": {
+    "hash": "d1c9e677f7f99160877cd8a9684da0c2e5aa2e284a3cb439efbe7e18ee51635e",
+    "characters": 1797
+  },
+  "https://forju.at/en/services/know-how": {
+    "hash": "1adb08a4d5a36ad0b973cd56cd0b0cb7c7b5d7146f474dc4b95e045c7c6dfccc",
+    "characters": 1613
+  },
+  "https://forju.at/de/services/ressourcen": {
+    "hash": "90e82feca95d5b16583bb10443656082ed157fcaa587c21b773eadb69e5ea6fd",
+    "characters": 854
+  },
+  "https://forju.at/en/services/ressourcen": {
+    "hash": "8ddd31c3a0cc06687369f68fde6ed5007a6800c82f9598018f1722927bf72c56",
+    "characters": 761
+  },
+  "https://forju.at/de/spenden": {
+    "hash": "c693e2db3ca27db16c512aec82fc2144155b24130743ec53d7caea97c1b5815d",
+    "characters": 3209
+  },
+  "https://forju.at/en/spenden": {
+    "hash": "cd04e2355ff34f1d9f447537d75ce23c917391d4a27574767a1467797ff963f3",
+    "characters": 3043
+  },
+  "https://forju.at/de/ueber-uns": {
+    "hash": "5ba47200c9892db29ed2c537308426ca62e51f5dbb6cf4ab7f8de365e082319d",
+    "characters": 1428
+  },
+  "https://forju.at/en/ueber-uns": {
+    "hash": "94ba415e532de8d109d99622cc3cfff15e5c8244176bc276fe29b361e6ef6a4d",
+    "characters": 1232
+  }
+}

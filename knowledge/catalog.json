@@ -365,45 +365,48 @@
   {
     "id": "spenden",
     "title": "ForJu mit Spenden oder Sachleistungen unterstützen",
-    "content": "Die Spendenseite beschreibt Unterstützung für Jugendprojekte, Workshops, Veranstaltungen und den Vereinsbetrieb. Sie bietet einmalige und monatliche Beträge sowie Informationen zu Überweisungen. Auch Räume, Material, Rechenzeit, Workshops und Unternehmenssponsoring werden als Unterstützung genannt. Der veröffentlichte Spendenstand bezieht sich auf den 1. Juli 2026 und ist kein Live-Stand. Für aktuelle Zahlungswege und Details direkt die Spendenseite nutzen.",
+    "content": "Ja, du kannst uns mit einer einmaligen oder monatlichen Spende unterstützen. Damit unterstützen wir Jugendprojekte, Workshops, Veranstaltungen und den Vereinsbetrieb. Auch Räume, Material, Rechenzeit, Workshops und Unternehmenssponsoring helfen uns. Auf unserer Spendenseite findest du die Zahlungswege und Details. Der dort veröffentlichte Spendenstand bezieht sich auf den 1. Juli 2026 und ist kein Live-Stand.",
     "keywords": "spenden donation donate sachspenden sponsoring unterstützen monthly donate materials in kind monatlich Sachspende Material spenden",
     "kind": "public-website",
     "sourceId": "https://forju.at/de/spenden",
     "sourceUrl": "https://forju.at/de/spenden",
     "sourceTitle": "Spenden",
     "sourceYear": 2026,
-    "sourceSha256": "b6929846c1c482f50b8e6833ce87a4f652b27c67d3d50f02b00265c1eeb134a1",
-    "sourceUpdatedAt": "2026-10-30T18:09:34.288Z",
-    "lastReviewedAt": "2026-11-06",
-    "nextReviewAt": "2026-12-06",
+    "sourceSha256": "56f059a2941e8fa0aca9acf2d93704b02df26b076f1050b34f3896e6a65ab68e",
+    "sourceUpdatedAt": null,
+    "lastReviewedAt": "2026-11-27",
+    "nextReviewAt": "2026-12-27",
     "reviewStatus": "reviewed-public-summary",
     "owner": null,
     "page": 0,
     "section": "ForJu mit Spenden oder Sachleistungen unterstützen",
     "active": true,
-    "indexTitle": "forju-public:spenden:b6929846c1c4",
+    "indexTitle": "forju-public:spenden:56f059a2941e",
     "titleEn": "Donating",
-    "contentEn": "You can support youth projects with a one-off or monthly donation through the donation page. For an in-kind offer such as space, materials or expertise, use the contact option on that page to discuss it with ForJu.",
+    "contentEn": "Yes, you can support us with a one-off or monthly donation. Donations support youth projects, workshops, events and running our association. You can also offer space, materials, computing time, workshops or corporate sponsorship. Our donation page explains payment methods and how to contact us. The published fundraising total is dated 1 July 2026; it is not a live total.",
     "visitorAnswers": {
       "purpose": {
-        "de": "Mit den Spenden plant ForJu unter anderem Material für Jugendprojekte, Fahrten zu Wettbewerben und kleine Beiträge für Abschlussarbeiten zu finanzieren. Weitere Bereiche sind Schulworkshops, Veranstaltungen und der Vereinsbetrieb. Die Spendenseite zeigt die geplante Verteilung.",
-        "en": "ForJu raises money for project materials, travel to competitions and small contributions towards theses. The campaign also budgets for workshops, community events and running the association. Its donation page shows the planned breakdown."
+        "de": "Mit den Spenden planen wir unter anderem Material für Jugendprojekte, Fahrten zu Wettbewerben und kleine Beiträge für Abschlussarbeiten zu finanzieren. Weitere Bereiche sind Schulworkshops, Veranstaltungen und der Vereinsbetrieb. Die Spendenseite zeigt die geplante Verteilung.",
+        "en": "We raise money for project materials, travel to competitions and small contributions towards theses. The campaign also budgets for workshops, community events and running the association. Our donation page shows the planned breakdown."
       },
       "stop": {
-        "de": "Du kannst eine monatliche Spende jederzeit beenden. Einen Dauerauftrag stoppst du in deiner Banking-App. Bei Kartenzahlung nutzt du den Link in der Bestätigungsmail. Falls dir die Mail fehlt, kannst du ForJu an office@forju.at schreiben.",
-        "en": "You can stop a monthly donation at any time. Cancel a standing order in your banking app. For a card payment, use the link in the confirmation email. If you can’t find it, email ForJu at office@forju.at.",
+        "de": "Du kannst eine monatliche Spende jederzeit beenden. Einen Dauerauftrag stoppst du in deiner Banking-App. Bei Kartenzahlung nutzt du den Link in der Bestätigungsmail. Falls dir die Mail fehlt, kannst du uns an office@forju.at schreiben.",
+        "en": "You can stop a monthly donation at any time. Cancel a standing order in your banking app. For a card payment, use the link in the confirmation email. If you can’t find it, email us at office@forju.at.",
         "also": [
           "kontakt"
         ]
       },
       "paypal": {
-        "de": "ForJu nennt PayPal als Zahlungsart. Die Anleitung zum Beenden beschreibt Daueraufträge und Kartenzahlungen. Für deine PayPal-Spende frag bitte direkt unter office@forju.at nach dem passenden Weg.",
-        "en": "ForJu lists PayPal as a payment method. Its instructions for stopping donations cover standing orders and card payments. For the steps for your PayPal donation, email office@forju.at.",
+        "de": "Wir nennen PayPal als Zahlungsart. Die Anleitung zum Beenden beschreibt Daueraufträge und Kartenzahlungen. Für deine PayPal-Spende frag bitte direkt unter office@forju.at nach dem passenden Weg.",
+        "en": "We list PayPal as a payment method. Our instructions for stopping donations cover standing orders and card payments. For the steps for your PayPal donation, email office@forju.at.",
         "also": [
           "kontakt"
         ]
       }
-    }
+    },
+    "sourcePublishedAt": null,
+    "sourceContentHash": "c693e2db3ca27db16c512aec82fc2144155b24130743ec53d7caea97c1b5815d",
+    "contentVersion": 2
   },
   {
     "id": "spenden-bestaetigung",

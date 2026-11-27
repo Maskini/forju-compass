@@ -2364,5 +2364,501 @@
     "recordHashes": {
       "projekte": "25491d1f2436ed9277052cd31e5755836b223aca17d4a3a90a78ef371b34f64b"
     }
+  },
+  "https://forju.at/de/spenden": {
+    "url": "https://forju.at/de/spenden",
+    "language": "de",
+    "title": "Spenden",
+    "dates": {
+      "published": null,
+      "modified": null
+    },
+    "passages": [
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "Unser Ziel bis 2027"
+      },
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "Kein einzelnes Prestigeprojekt, sondern das Fundament: Förderungen, Workshops, Events und der laufende Betrieb."
+      },
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "Stand: 1. Juli 2026"
+      },
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "von 12.000 €"
+      },
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "21 % erreichtNoch 9.500 € offen"
+      },
+      {
+        "heading": "Spenden › Unser Ziel bis 2027",
+        "text": "Wofür wir sammeln"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt",
+        "text": "Wohin dein Geld fließt"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt",
+        "text": "Wir teilen die 12.000 € auf vier Töpfe auf – ungefähr so, wie sich unsere Ausgaben in den letzten Jahren verteilt haben."
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Jugendliche fördern",
+        "text": "Jugendliche fördern"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Jugendliche fördern",
+        "text": "Materialkosten, Fahrten zu Wettbewerben und kleine Förderbeiträge für Diplom-, Bachelor- und Masterarbeiten."
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Workshops & Bildung",
+        "text": "Workshops & Bildung"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Workshops & Bildung",
+        "text": "Referent:innen, Räume und Verbrauchsmaterial. Ein Workshop-Nachmittag kostet uns realistisch 200 bis 400 €."
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Events & Community",
+        "text": "Events & Community"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Events & Community",
+        "text": "Netzwerktreffen, Projektpräsentationen, Sommerfest: die Anlässe, an denen aus einzelnen Projekten eine Community wird."
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Infrastruktur",
+        "text": "Infrastruktur"
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Infrastruktur",
+        "text": "Versicherung, Buchhaltung, Domains, Hosting und Tools. Unspektakulär – aber ohne das läuft gar nichts."
+      },
+      {
+        "heading": "Spenden › Wohin dein Geld fließt › Infrastruktur",
+        "text": "Deine Spende"
+      },
+      {
+        "heading": "Spenden › Betrag wählen",
+        "text": "Betrag wählen"
+      },
+      {
+        "heading": "Spenden › Betrag wählen",
+        "text": "Einmalig oder monatlich, per Karte, PayPal oder Überweisung. Jeder Betrag hilft – auch der kleine."
+      },
+      {
+        "heading": "Spenden › Betrag wählen",
+        "text": "Eigener Betrag"
+      },
+      {
+        "heading": "Spenden › Betrag wählen",
+        "text": "40 € zahlen die Fahrtkosten, damit ein Projektteam zu einem Wettbewerb kommt."
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Überweisung (SEPA)"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Der Weg ohne Gebühren – hier kommt jeder Cent bei uns an. QR-Code mit der Banking-App scannen, Empfänger und Betrag sind schon ausgefüllt."
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Empfänger"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "ForJu – Förderungsverein der Forschenden Jugend"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "IBAN"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "AT50 2011 1850 1706 4300"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "BIC"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "GIBAATWWXXX"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Verwendungszweck"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Spende forju.at"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Betrag"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "40 €"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Überweisung (SEPA)",
+        "text": "Mit der Banking-App scannen (EPC-QR / Girocode)."
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Sachspenden, Sponsoring & Förderungen",
+        "text": "Sachspenden, Sponsoring & Förderungen"
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Sachspenden, Sponsoring & Förderungen",
+        "text": "Räume, Material, Rechenzeit oder ein Workshop von deinem Team – oder ein Unternehmenssponsoring mit Rechnung. Wir finden eine Form, die passt."
+      },
+      {
+        "heading": "Spenden › Betrag wählen › Sachspenden, Sponsoring & Förderungen",
+        "text": "Transparenz"
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Wohin das Geld wirklich geht"
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Wir sind ein gemeinnütziger Verein ohne bezahltes Team. Was reinkommt, geht in die Vereinsarbeit – und was bis 2027 daraus geworden ist, kannst du nachlesen."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Niemand bei ForJu bezahlt sich von Spenden: Vorstand und Team arbeiten ehrenamtlich."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Einmal im Jahr berichten wir in der Generalversammlung, wofür die Mittel verwendet wurden."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Zwei Rechnungsprüfer:innen kontrollieren die Buchhaltung – so schreibt es das Vereinsgesetz vor."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht",
+        "text": "Zahlungen laufen über externe Dienstleister. Wie wir Daten verarbeiten, steht in der Datenschutzerklärung, die Vereinsdaten im Impressum."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Häufige Fragen"
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Derzeit nicht: ForJu ist nicht in der Liste der begünstigten Spendenempfänger nach § 4a EStG eingetragen. Deine Spende ist also reine Unterstützung ohne Steuervorteil – dafür ohne Bürokratie."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Ja, auf Anfrage. Schreib uns mit Datum und Betrag an office@forju.at, dann schicken wir dir eine Bestätigung für deine Unterlagen."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Bei einer Überweisung praktisch alles. Karte und PayPal kosten uns rund 2 bis 3 % Gebühr – dafür geht es schneller und ohne Tippen. Beides ist völlig in Ordnung."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Jederzeit und ohne Begründung: beim Dauerauftrag in deiner Banking-App, bei Kartenzahlung über den Link in der Bestätigungsmail – oder mit einer kurzen Mail an uns."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Sehr gern. Sachspenden, Räume, Know-how oder ein Workshop von deinem Team helfen uns oft mehr als Geld. Schreib uns einfach, was du anbieten kannst."
+      },
+      {
+        "heading": "Spenden › Wohin das Geld wirklich geht › Häufige Fragen",
+        "text": "Dann reicht die Planung weiter: Alles über dem Ziel geht in dieselben vier Töpfe, nur für die Saison danach. Zurücklegen ist uns lieber als hektisch ausgeben."
+      }
+    ],
+    "forms": [],
+    "links": [
+      {
+        "url": "https://forju.at/de/spenden#betrag",
+        "label": "Jetzt spenden"
+      },
+      {
+        "url": "https://forju.at/de/kontakt?intent=partner",
+        "label": "Als Partner unterstützen"
+      },
+      {
+        "url": "https://forju.at/de/kontakt?intent=allgemein",
+        "label": "Einfach nachfragen"
+      },
+      {
+        "url": "https://forju.at/de/datenschutz",
+        "label": "Datenschutzerklärung"
+      },
+      {
+        "url": "https://forju.at/de/impressum",
+        "label": "Impressum"
+      },
+      {
+        "url": "https://forju.at/de/ueber-uns",
+        "label": "Mehr über uns erfahren"
+      }
+    ],
+    "contentHash": "c693e2db3ca27db16c512aec82fc2144155b24130743ec53d7caea97c1b5815d",
+    "extractor": "mozilla-readability",
+    "reviewStatus": "pending-human-review",
+    "resolvedUrl": "https://forju.at/de/spenden",
+    "status": "reviewed",
+    "httpStatus": 200,
+    "reviewedAt": "2026-11-27",
+    "recordHashes": {
+      "spenden": "c693e2db3ca27db16c512aec82fc2144155b24130743ec53d7caea97c1b5815d"
+    }
+  },
+  "https://forju.at/en/spenden": {
+    "url": "https://forju.at/en/spenden",
+    "language": "en",
+    "title": "Donate",
+    "dates": {
+      "published": null,
+      "modified": null
+    },
+    "passages": [
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "Our goal for 2027"
+      },
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "Not one prestige project, but the groundwork: grants, workshops, events and keeping the lights on."
+      },
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "As of 1 July 2026"
+      },
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "of €12,000"
+      },
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "21% reached€9,500 to go"
+      },
+      {
+        "heading": "Donate › Our goal for 2027",
+        "text": "What we are raising for"
+      },
+      {
+        "heading": "Donate › Where your money goes",
+        "text": "Where your money goes"
+      },
+      {
+        "heading": "Donate › Where your money goes",
+        "text": "We split the €12,000 across four pots – roughly the way our spending has broken down over the past few years."
+      },
+      {
+        "heading": "Donate › Where your money goes › Backing young people",
+        "text": "Backing young people"
+      },
+      {
+        "heading": "Donate › Where your money goes › Backing young people",
+        "text": "Materials, travel to competitions and small grants for diploma, bachelor and master theses."
+      },
+      {
+        "heading": "Donate › Where your money goes › Workshops & education",
+        "text": "Workshops & education"
+      },
+      {
+        "heading": "Donate › Where your money goes › Workshops & education",
+        "text": "Speakers, rooms and consumables. One workshop afternoon realistically costs us €200 to €400."
+      },
+      {
+        "heading": "Donate › Where your money goes › Events & community",
+        "text": "Events & community"
+      },
+      {
+        "heading": "Donate › Where your money goes › Events & community",
+        "text": "Networking evenings, project showcases, summer party: the occasions that turn separate projects into a community."
+      },
+      {
+        "heading": "Donate › Where your money goes › Infrastructure",
+        "text": "Infrastructure"
+      },
+      {
+        "heading": "Donate › Where your money goes › Infrastructure",
+        "text": "Insurance, accounting, domains, hosting and tools. Unglamorous – and nothing runs without it."
+      },
+      {
+        "heading": "Donate › Where your money goes › Infrastructure",
+        "text": "Your donation"
+      },
+      {
+        "heading": "Donate › Choose an amount",
+        "text": "Choose an amount"
+      },
+      {
+        "heading": "Donate › Choose an amount",
+        "text": "One-off or monthly, by card, PayPal or bank transfer. Every amount helps – small ones too."
+      },
+      {
+        "heading": "Donate › Choose an amount",
+        "text": "Custom amount"
+      },
+      {
+        "heading": "Donate › Choose an amount",
+        "text": "€40 pays the travel costs that get a project team to a competition."
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Bank transfer (SEPA)"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "The fee-free route – every cent reaches us. Scan the QR code with your banking app; recipient and amount are already filled in."
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Recipient"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "ForJu – Förderungsverein der Forschenden Jugend"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "IBAN"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "AT50 2011 1850 1706 4300"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "BIC"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "GIBAATWWXXX"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Reference"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Spende forju.at"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Amount"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "€40"
+      },
+      {
+        "heading": "Donate › Choose an amount › Bank transfer (SEPA)",
+        "text": "Scan with your banking app (EPC QR / Girocode)."
+      },
+      {
+        "heading": "Donate › Choose an amount › In-kind gifts, sponsoring & grants",
+        "text": "In-kind gifts, sponsoring & grants"
+      },
+      {
+        "heading": "Donate › Choose an amount › In-kind gifts, sponsoring & grants",
+        "text": "Rooms, materials, compute time or a workshop run by your team – or corporate sponsoring with an invoice. We will find a format that fits."
+      },
+      {
+        "heading": "Donate › Choose an amount › In-kind gifts, sponsoring & grants",
+        "text": "Transparency"
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "Where the money really goes"
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "We are a non-profit association with no paid staff. What comes in goes into the work – and you can read up on what came of it by 2027."
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "Nobody at ForJu pays themselves from donations: the board and the team are volunteers."
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "Once a year we report to the general assembly on how the funds were used."
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "Two auditors review the books – as Austrian association law requires."
+      },
+      {
+        "heading": "Donate › Where the money really goes",
+        "text": "Payments are processed by external providers. How we handle data is described in our privacy policy, and the association details are in the legal notice."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Frequently asked"
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Not at the moment: ForJu is not on the Austrian list of privileged donation recipients under § 4a EStG. So your donation is pure support without a tax benefit – but also without paperwork."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Yes, on request. Email us the date and amount at office@forju.at and we will send you a confirmation for your records."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "With a bank transfer, practically all of it. Card and PayPal cost us roughly 2 to 3 % in fees – in return they are faster and need no typing. Either way is fine by us."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Anytime and without giving a reason: in your banking app for a standing order, via the link in the confirmation email for card payments – or with a short email to us."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Very welcome. In-kind gifts, rooms, know-how or a workshop run by your team often help us more than money. Just tell us what you can offer."
+      },
+      {
+        "heading": "Donate › Where the money really goes › Frequently asked",
+        "text": "Then the plan simply reaches further: anything above the goal goes into the same four pots, for the season after. We would rather set money aside than spend it in a hurry."
+      }
+    ],
+    "forms": [],
+    "links": [
+      {
+        "url": "https://forju.at/en/spenden#betrag",
+        "label": "Donate now"
+      },
+      {
+        "url": "https://forju.at/en/kontakt?intent=partner",
+        "label": "Support us as a partner"
+      },
+      {
+        "url": "https://forju.at/en/kontakt?intent=allgemein",
+        "label": "Just ask us"
+      },
+      {
+        "url": "https://forju.at/en/datenschutz",
+        "label": "privacy policy"
+      },
+      {
+        "url": "https://forju.at/en/impressum",
+        "label": "legal notice"
+      },
+      {
+        "url": "https://forju.at/en/ueber-uns",
+        "label": "Learn more about us"
+      }
+    ],
+    "contentHash": "cd04e2355ff34f1d9f447537d75ce23c917391d4a27574767a1467797ff963f3",
+    "extractor": "mozilla-readability",
+    "reviewStatus": "pending-human-review",
+    "resolvedUrl": "https://forju.at/en/spenden",
+    "status": "reviewed",
+    "httpStatus": 200,
+    "reviewedAt": "2026-11-27",
+    "recordHashes": {
+      "spenden": "cd04e2355ff34f1d9f447537d75ce23c917391d4a27574767a1467797ff963f3"
+    }
   }
 }
