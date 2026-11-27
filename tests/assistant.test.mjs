@@ -11,6 +11,36 @@ const catalog=JSON.parse(readFileSync(new URL('../knowledge/catalog.json',import
 const pack=evidencePack(catalog,'en');const equipment=pack.find(s=>s.id==='ressourcen');
 const grounded={language:'en',topic:'ressourcen',paragraphs:[{text:'You can request equipment through ForJu. Availability and price still need confirmation.',kind:'fact',evidence:[{id:'ressourcen',passage:0}]}],readMore:[{id:'ressourcen',link:'page'},{id:'ressourcen',link:'request'}]};
 
+test('streaming releases a checked sentence before its paragraph or response is complete',()=>{
+ assert.deepEqual(Object.keys(assistantFormat.schema.properties.paragraphs.items.properties),['kind','evidence','text']);
+ const prefix='{"language":"en","topic":"ressourcen","paragraphs":[{"kind":"fact","evidence":[{"id":"ressourcen","passage":0}],"text":"';
+ assert.equal(validatedPartialAnswer(prefix+'You can request equipment through ForJu. Availability',pack,'en'),'You can request equipment through ForJu.');
+ assert.equal(validatedPartialAnswer(prefix+'You can request equipment',pack,'en'),null);
+ assert.equal(validatedPartialAnswer(prefix+'You can request equipment through ForJu."',pack,'en'),'You can request equipment through ForJu.');
+ const raw=JSON.stringify({...grounded,paragraphs:grounded.paragraphs.map(p=>({kind:p.kind,evidence:p.evidence,text:p.text}))});
+ const seen=[];
+ for(let i=1;i<=raw.length;i++){const text=validatedPartialAnswer(raw.slice(0,i),pack,'en');if(text&&seen.at(-1)!==text)seen.push(text);}
+ assert.deepEqual(seen,['You can request equipment through ForJu.',grounded.paragraphs[0].text]);
+});
+test('partial output cannot bypass evidence, price, address or delivery checks',()=>{
+ const prefix='{"paragraphs":[{"kind":"fact","evidence":[{"id":"ressourcen","passage":0}],"text":"';
+ for(const text of ['It costs €25. Ask','I have sent your project. Next','Every school workshop is free. Next','Contact invented@example.com. Next','Go to https://evil.example. Next','<script>alert(1)</script>. Next']){
+  assert.equal(validatedPartialAnswer(prefix+text,pack,'en'),null,text);
+ }
+ assert.equal(validatedPartialAnswer(prefix.replace('ressourcen','not-approved')+'You can borrow equipment. Ask',pack,'en'),null);
+ assert.equal(validatedPartialAnswer(prefix.replace('"passage":0','"passage":999')+'You can borrow equipment. Ask',pack,'en'),null);
+ assert.equal(validatedPartialAnswer('{"paragraphs":[{"text":"You can borrow equipment. Ask',pack,'en'),null);
+});
+test('streamed JSON escapes, email addresses and internal labels never leak',()=>{
+ const prefix='{"paragraphs":[{"kind":"conversation","evidence":[],"text":"';
+ assert.equal(validatedPartialAnswer(prefix+'Hallo \\"Adam\\"! Wie',pack,'de'),'Hallo "Adam"!');
+ assert.equal(validatedPartialAnswer(prefix+'Hallo! \\u',pack,'de'),null);
+ assert.equal(validatedPartialAnswer(prefix+'Hallo! [citation] Wie',pack,'de'),'Hallo!');
+ const contact='{"paragraphs":[{"kind":"guidance","evidence":[{"id":"workshops","passage":0}],"text":"';
+ const sources=evidencePack(catalog,'de');
+ assert.equal(validatedPartialAnswer(contact+'Frag anja.hofer@forju.at. Bitte',sources,'de'),'Frag anja.hofer@forju.at.');
+});
+
 // Captured from the existing provider on 27 Nov using a synthetic visitor
 // question. The old validator rejected this supported answer for having five
 // references even though its JSON schema imposed no reference-count limit.

@@ -22,7 +22,8 @@
     "eval:conversation": "COMPASS_EVAL_CASES=tools/knowledge-checks/conversation-cases.json node tools/knowledge-checks/evaluate.mjs after work/conversation-upgrade/after.json && COMPASS_EVAL_CASES=tools/knowledge-checks/conversation-cases.json node tools/knowledge-checks/evaluate.mjs holdout work/conversation-upgrade/holdout.json",
     "check:responses": "npm run lint && npm test && npm run build && npm run eval:conversation && npm run eval:followups && npm run eval:knowledge && npm run test:visitors",
     "benchmark:local": "node tools/local-model-checks/benchmark.mjs",
-    "test:memory": "npm test && npm run lint && npm run build && node tools/visitor-checks/memory-run.mjs"
+    "test:memory": "npm test && npm run lint && npm run build && node tools/visitor-checks/memory-run.mjs",
+    "test:streaming": "npm run build && COMPASS_STREAMING_CHECK=true node tools/visitor-checks/memory-run.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

@@ -1,4 +1,5 @@
 "use client";
+import {ChatAnswer} from "@/app/components/chat-answer";
 import {SessionNotice} from "@/app/components/session-notice";
 import {EnquiryDraft} from "@/app/components/enquiry-draft";
 import {ChatChoices} from "@/app/components/chat-choices";
@@ -75,7 +76,7 @@ export default function CompassPanel({initialLanguage,widget=false}:{initialLang
       </section>
       <div role="log" aria-live="polite" aria-relevant="additions text">{displayedTurns.map((turn,i)=><article key={i}>
         <div className="question-bubble"><p>{turn.question}</p><i><Icon type="user"/></i></div>
-        <div className="response"><i className="compass-avatar" aria-hidden="true"/><div>{turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={en}/> : <p>{turn.answer || (en?"Looking for an answer…":"Ich suche eine Antwort …")}</p>}</div></div>
+        <div className="response"><i className="compass-avatar" aria-hidden="true"/><div>{turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={en}/> : <ChatAnswer text={turn.answer} pending={loading && i===turns.length} language={lang}/>}</div></div>
         {i<turns.length&&<>
         {!!turn.sources.length&&<nav className="read-more" aria-label={en?"Read more":"Mehr dazu"}>{turn.sources.map(s=><a className="fj-action fj-source" href={s.url} key={s.url} target="_blank" rel="noopener noreferrer"><span>{s.title}</span><span aria-hidden="true">↗</span></a>)}</nav>}
         <div className="answer-meta"><button type="button" className="report-answer" aria-haspopup="dialog" onClick={e=>reports.current?.reportAnswer(turn,e.currentTarget)}>{en?"Report this answer":"Diese Antwort melden"}</button>

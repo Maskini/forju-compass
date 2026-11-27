@@ -1,4 +1,5 @@
 "use client";
+import {ChatAnswer} from "@/app/components/chat-answer";
 
 import {SessionNotice} from "@/app/components/session-notice";
 import {EnquiryDraft} from "@/app/components/enquiry-draft";
@@ -316,7 +317,7 @@ export default function Home() {
                 {[...turns,...(submittedQuestion?[{question:submittedQuestion,answer:streamingAnswer,sources:[],suggestions:[],draft:false,answeredAt:0}]:[])].map((turn, index) => (
                   <div className="chat-turn" key={index}>
                     <p className="answer-copy__question">{t("Du")}: {turn.question}</p>
-                    {turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={language==="en"}/> : <p className="chat-answer">{turn.answer || t("ForJu Compass sucht eine Antwort auf")+" …"}</p>}
+                    {turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={language==="en"}/> : <ChatAnswer className="chat-answer" text={turn.answer} pending={loading && index===turns.length} language={language}/>}
                     {index<turns.length&&<>
         <button type="button" className="report-answer" aria-haspopup="dialog" onClick={e=>reports.current?.reportAnswer(turn,e.currentTarget)}>{language==="en"?"Report this answer":"Diese Antwort melden"}</button>
                     <KnowledgeFeedback question={turn.question} language={language} />

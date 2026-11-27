@@ -39,9 +39,10 @@ export const assistantFormat = {
   type:"json_schema" as const,name:"compass_conversation",strict:true,
   schema:{type:"object",additionalProperties:false,required:["paragraphs","readMore","topic","language"],properties:{
     language:{type:"string",enum:["de","en"]},topic:{type:["string","null"]},
-    paragraphs:{type:"array",minItems:1,maxItems:MAX_PARAGRAPHS,items:{type:"object",additionalProperties:false,required:["text","kind","evidence"],properties:{
-      text:{type:"string"},kind:{type:"string",enum:["fact","conversation","guidance","unknown"]},
-      evidence:{type:"array",maxItems:MAX_PARAGRAPH_EVIDENCE,items:{type:"object",additionalProperties:false,required:["id","passage"],properties:{id:{type:"string"},passage:{type:"integer"}}}}
+    paragraphs:{type:"array",minItems:1,maxItems:MAX_PARAGRAPHS,items:{type:"object",additionalProperties:false,required:["kind","evidence","text"],properties:{
+      kind:{type:"string",enum:["fact","conversation","guidance","unknown"]},
+      evidence:{type:"array",maxItems:MAX_PARAGRAPH_EVIDENCE,items:{type:"object",additionalProperties:false,required:["id","passage"],properties:{id:{type:"string"},passage:{type:"integer"}}}},
+      text:{type:"string"}
     }}},
     readMore:{type:"array",maxItems:MAX_READ_MORE,items:{type:"object",additionalProperties:false,required:["id","link"],properties:{id:{type:"string"},link:{type:"string",enum:["page","request"]}}}}
   }}
@@ -136,8 +137,31 @@ export function parseAssistantAnswer(raw:string,sources:Evidence[]):AssistantRep
   } catch {return null}
 }
 
-// Emit completed, validated paragraphs while the provider is still generating.
-// JSON tokens, incomplete text and evidence identifiers never reach the UI.
+// Evidence precedes prose in the provider schema. This lets us validate complete
+// sentences BEFORE the paragraph finishes, rather than buffering every paragraph.
+// Never show raw tokens: an unfinished fee, email or delivery claim is unsafe.
+function partialParagraph(fragment:string,language:'de'|'en'):unknown|null {
+  const prefix=/^\{\s*"kind"\s*:\s*"(fact|conversation|guidance|unknown)"\s*,\s*"evidence"\s*:\s*(\[[\s\S]*?\])\s*,\s*"text"\s*:\s*"/.exec(fragment);
+  if(!prefix)return null;
+  let escaped=false,end=fragment.length,closed=false;
+  for(let i=prefix[0].length;i<fragment.length;i++){
+    if(escaped){escaped=false;continue;}
+    if(fragment[i]==='\\'){escaped=true;continue;}
+    if(fragment[i]==='"'){end=i;closed=true;break;}
+  }
+  try{
+    const decoded=JSON.parse('"'+fragment.slice(prefix[0].length,end)+'"') as string;
+    // The last segment may end halfway through a word, address or sentence.
+    // Wait for the next sentence (or the JSON closing quote) before showing it.
+    const segments=[...new Intl.Segmenter(language,{granularity:'sentence'}).segment(decoded)];
+    const text=closed?decoded:segments.slice(0,-1).map(s=>s.segment).join('').trimEnd();
+    if(!text.trim())return null;
+    return {kind:prefix[1],evidence:JSON.parse(prefix[2]),text};
+  }catch{return null;} // Includes a provider chunk split inside a JSON escape.
+}
+
+// Retains compatibility with complete paragraphs in older/property-reordered
+// responses. All partial prose goes through the same guards as the final reply.
 export function validatedPartialAnswer(raw:string,sources:Evidence[],language:'de'|'en'):string|null {
   if(raw.length>60000)return null;
   const match=/"paragraphs"\s*:\s*\[/.exec(raw);if(!match)return null;
@@ -150,6 +174,7 @@ export function validatedPartialAnswer(raw:string,sources:Evidence[],language:'d
     if(c==='}'){depth--;if(depth===0&&start>=0){try{paragraphs.push(JSON.parse(raw.slice(start,i+1)))}catch{return null;}start=-1;}}
     if(c===']'&&depth===0)break;
   }
+  if(start>=0){const partial=partialParagraph(raw.slice(start),language);if(partial)paragraphs.push(partial);}
   if(!paragraphs.length)return null;
   return parseAssistantAnswer(JSON.stringify({paragraphs,language,topic:null,readMore:[]}),sources)?.answer??null;
 }

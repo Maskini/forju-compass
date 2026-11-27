@@ -22,6 +22,7 @@ export async function POST(request: Request) {
     async start(controller){
       const emit=(event:unknown)=>{if(!cancelled)controller.enqueue(encoder.encode(JSON.stringify(event)+'\n'));};
       try{
+        emit({type:'status',state:'responding'});
         const response=await handleChat(request,text=>emit({type:'text',text}));
         emit({type:'done',status:response.status,data:await response.json(),mode:response.headers.get('X-Compass-Answer-Mode')});
       }catch{emit({type:'error',message:'Die Antwort konnte nicht geladen werden. Bitte versuche es erneut.'});}
