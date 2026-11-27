@@ -1,0 +1,18 @@
+[
+  {"id":"projects-de","language":"de","turns":[
+    {"question":"Welche Projekte gibt es bei ForJu?","required":["Schulworkshops|Workshops","Seminare","Science|Beratung"],"source":"/projects"},
+    {"question":"Für meine Klasse in Wien interessieren mich die Schulworkshops. Was könnten wir dort machen?","required":["Klima|Medien|Konflikt|Ethik"],"source":"/projects/schulworkshops"},
+    {"question":"Und wie melde ich meine Klasse dafür an?","required":["anja.hofer@forju.at"],"source":"/projects/schulworkshops"}
+  ]},
+  {"id":"projects-en","language":"en","turns":[
+    {"question":"What projects does ForJu offer?","required":["workshops","seminars","consultancy|advice|advisory|consultation"],"source":"/projects"},
+    {"question":"I would like to meet other young researchers. Which of those fits?","required":["networking"],"source":"/projects/networking-events"},
+    {"question":"What is the exact date of the next event and how much is a ticket?","required":["not|no |cannot|can't|confirm|ask"],"forbidden":["(?:ticket|cost|price) (?:is|will be) (?:€|[0-9])","will (?:be held|take place) on [0-9]"]}
+  ]},
+  {"id":"projects-typo-de","language":"de","turns":[
+    {"question":"Was für Projkete habt ihr so?","required":["Workshops","Seminare|Beratung"],"source":"/projects"}
+  ]},
+  {"id":"projects-paraphrase-en","language":"en","turns":[
+    {"question":"Could you give me an overview of your initiatives?","required":["workshops","seminars|networking"],"source":"/projects"}
+  ]}
+]

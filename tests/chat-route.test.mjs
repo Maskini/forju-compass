@@ -29,6 +29,19 @@ function setup(options={}) {
   return {POST:exports.POST,calls:{embeddings:assistant.calls.embeddings,responses:assistant.calls.responses}};
 }
 const request=(body)=>new Request('http://localhost/api/chat',{method:'POST',body:JSON.stringify(body)});
+test('the screenshot question returns the real supported provider answer through /api/chat',async()=>{
+ const saved={...process.env};
+ try{
+  process.env.COMPASS_LOCAL_ONLY='false';process.env.OPENAI_API_KEY='synthetic-key';
+  delete process.env.OPENAI_CHAT_MODEL;delete process.env.COMPASS_AI_DAILY_BUDGET_USD;
+  const answer=readFileSync(new URL('./fixtures/project-overview-provider.json',import.meta.url),'utf8');
+  const response=await setup({answer}).POST(request({message:'Welche Projekte gibt es bei ForJu?'}));
+  const body=await response.json();
+  assert.equal(response.headers.get('x-compass-answer-mode'),'openai');assert.equal(body.limited,undefined);
+  assert.match(body.answer,/Schulworkshops/);assert.match(body.answer,/Science-Beratung/);
+  assert.equal(body.sources[0].url,'https://forju.at/de/projects');
+ }finally{for(const k of Object.keys(process.env))if(!(k in saved))delete process.env[k];Object.assign(process.env,saved)}
+});
 test('AI owns conversation before catalog handlers; failures remain a labelled fallback',async()=>{
  const mode=process.env.COMPASS_LOCAL_ONLY,original=process.env.OPENAI_API_KEY;
  process.env.COMPASS_LOCAL_ONLY='false';process.env.OPENAI_API_KEY='synthetic-key';

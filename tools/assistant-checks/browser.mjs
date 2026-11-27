@@ -38,7 +38,7 @@ try{
    await input.fill(q);const pending=page.waitForResponse(r=>r.url()===frameOrigin+'/api/chat'&&r.request().method()==='POST');await input.press('Enter');
    const response=await pending;expect(response.headers()['x-compass-answer-mode']).toBe(fallback?'fallback':'openai');const body=await response.json();
    if(constraints)expect(body.answer).toMatch(mobile?/not confirmed|not.*confirm|ask|published|unconfirmed/i:/nicht|bestätig|nachfrag|veröffentlicht/i);
-   if(fallback){expect(body.limited).toBe(true);expect(response.headers()['x-compass-fallback']).toBe('missing-key');await expect(panel.getByRole('note').last()).toBeVisible();}
+   if(fallback){expect(body.limited).toBe(true);expect(response.headers()['x-compass-fallback']).toBe('missing-key');await expect(panel.locator('.limited-answer')).toHaveCount(0);}
    answers.push({question:q,...body});
    await expect(panel.locator('[role=log] article').last().locator('.response')).toContainText(body.answer.split('\n')[0]);
   }

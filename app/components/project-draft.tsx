@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useId, useLayoutEffect, useRef} from "react";
+import {useCallback, useEffect, useId, useLayoutEffect, useRef} from "react";
 import "./project-draft.css";
 import Image from "next/image";
 import {useProjectDelivery} from "./project-delivery";
@@ -60,12 +60,16 @@ const language = {
 };
 const sections=[[0,1],[2],[3,4],[5],[6]];
 function Bulb(){return <svg aria-hidden="true" viewBox="0 0 100 110" className="draft-bulb"><g stroke="#e58c9b" strokeWidth="2.5"><path d="m17 29-10-5m19-7-6-9m54 9 7-10m2 22 10-6"/></g><path fill="#ee95a2" d="m49 12 21 11 10 19-8 21-13 18H40L27 61l-8-20 11-19z"/><path fill="#f6adba" d="m49 12-9 31-10-21z"/><path fill="#d97789" d="m49 12 13 31 8-20zM40 81l-9-40 16 19z"/><path fill="#ec8797" d="m49 12-2 48 15-17z"/><path fill="#be6075" d="M59 81H40l7-21 15-17z"/><path fill="#c66677" d="M39 81h21l-3 12-8 5-8-5z"/><path stroke="#f6bcc4" strokeWidth="2" d="m40 85 19-1m-18 6 17-1"/></svg>}
-export function ProjectDraft({lang,turns,ready,widget=false}:{lang:Language;turns:Turn[];ready:boolean;widget?:boolean}){
+export function ProjectDraft({lang,turns,ready,widget=false,conversationId}:{lang:Language;turns:Turn[];ready:boolean;widget?:boolean;conversationId?:string}){
   const dialog=useRef<HTMLDialogElement>(null), trigger=useRef<HTMLButtonElement>(null), main=useRef<HTMLDivElement>(null), stage=useRef<HTMLHeadingElement>(null);
   const id=useId();
-  const [saved,setSaved,recovered]=useTabRecovery<ProjectRecovery>("project",projectRecoverySchema,{
-    draftLang:lang,step:-1,fields:Array(7).fill(""),goals:[],custom:"",seeded:false,delivery:{reply:"",key:"",receipt:null},
-  });
+  const initial:ProjectRecovery={conversationId,draftLang:lang,step:-1,fields:Array(7).fill(""),goals:[],custom:"",seeded:false,delivery:{reply:"",key:"",receipt:null}};
+  const restore=useCallback((saved:ProjectRecovery)=>{
+    // Submitted receipts stay intact; an unsent form may only rejoin its chat.
+    if(!conversationId || saved.conversationId===conversationId || saved.delivery.receipt?.state==='accepted')return saved;
+    return {...saved,conversationId,draftLang:lang,step:-1,fields:Array(7).fill(""),goals:[],custom:"",seeded:false,delivery:{reply:"",key:"",receipt:null}};
+  },[conversationId,lang]);
+  const [saved,setSaved,recovered]=useTabRecovery<ProjectRecovery>("project",projectRecoverySchema,initial,restore);
   const {draftLang,step,fields,goals,custom,seeded}=saved;
   const setGoals=(goals:number[])=>setSaved(s=>({...s,goals}));
   const setCustom=(custom:string)=>setSaved(s=>({...s,custom}));

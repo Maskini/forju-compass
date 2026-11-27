@@ -3,7 +3,7 @@ import OpenAI from "openai";
 import {mkdirSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {knowledgeCatalog} from "@/lib/knowledge";
-import {assistantRequest,evidencePack,parseAssistantAnswer,MODEL,type AssistantInput,type AssistantReply} from "@/lib/assistant";
+import {assistantRequest,evidencePack,parseAssistantAnswer,validatedPartialAnswer,MODEL,type AssistantInput,type AssistantReply} from "@/lib/assistant";
 import {openAssistantBudget,reservationMicros} from "./assistant-budget.mjs";
 
 export type AssistantResult = {reply:AssistantReply|null;status:string};
@@ -34,7 +34,7 @@ export function assistantAvailability(){
   return result(lastResult?.status==="openai"?"available":"not-verified");
 }
 
-export async function answerWithAssistant(input:AssistantInput,lang:"de"|"en"):Promise<AssistantResult>{
+export async function answerWithAssistant(input:AssistantInput,lang:"de"|"en",onText?:(text:string)=>void,signal?:AbortSignal):Promise<AssistantResult>{
   const started=Date.now();
   const finish=(status:string,reply:AssistantReply|null=null):AssistantResult=>{
     lastResult={status,at:Date.now()};
@@ -60,12 +60,26 @@ export async function answerWithAssistant(input:AssistantInput,lang:"de"|"en"):P
   try{
     const client=new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:18000,maxRetries:0});
     // Exactly one provider call. No embeddings, hosted search, tools or mail access.
-    const response=await client.responses.create(body);
+    let response;
+    let raw='';
+    if(onText){
+      const stream=await client.responses.create({...body,stream:true},{signal});let emitted='';
+      for await(const event of stream){
+        if(event.type==='response.output_text.delta'){
+          raw+=event.delta;
+          const text=validatedPartialAnswer(raw,evidence,lang);
+          if(text&&text!==emitted){emitted=text;onText(text);}
+        }
+        if(event.type==='response.completed')response=event.response;
+      }
+      if(!response)return fallback('incomplete');
+    }else response=await client.responses.create(body,{signal});
     // Reconcile even a rejected/incomplete answer: those tokens were processed.
     // No usable receipt or a failed settlement leaves the full hold in place.
     try{if(!response.service_tier||response.service_tier==="default")ledger().settle(ticket,response.usage)}catch{console.warn("[compass-assistant]","usage-settlement-failed")}
-    if(response.status!=="completed"||!response.output_text?.trim())return fallback("incomplete");
-    const reply=parseAssistantAnswer(response.output_text,evidence);
+    const output=raw||response.output_text;
+    if(response.status!=="completed"||!output?.trim())return fallback("incomplete");
+    const reply=parseAssistantAnswer(output,evidence);
     return reply?finish("openai",reply):fallback("invalid-evidence");
   }catch(error){
     const status=(error as {status?:number})?.status;

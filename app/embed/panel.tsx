@@ -1,6 +1,5 @@
 "use client";
 import {SessionNotice} from "@/app/components/session-notice";
-import {LimitedAnswer} from "@/app/components/limited-answer";
 import {EnquiryDraft} from "@/app/components/enquiry-draft";
 import {ChatChoices} from "@/app/components/chat-choices";
 import {useEffect,useEffectEvent,useRef,useState} from "react";
@@ -25,7 +24,7 @@ function Icon({type}:{type:string}){
 }
 export default function CompassPanel({initialLanguage,widget=false}:{initialLanguage:"de"|"en";widget?:boolean}){
   const [lang,setLang]=useState(initialLanguage), en=lang==="en";
-  const {ready,question,setQuestion,turns,transcript,loading,error,submittedQuestion,submit,conversationId,clearConversation}=useCompassChat(lang);
+  const {ready,question,setQuestion,turns,transcript,loading,error,submittedQuestion,streamingAnswer,showProjectAction,submit,conversationId,clearConversation}=useCompassChat(lang);
   const clearControl=useRef<ClearConversationControls>(null);
   const pending=useRef<{topic:Topic;lang:"en"|"de"}|null>(null);
   const handleMessage=useEffectEvent((e:MessageEvent)=>{
@@ -60,6 +59,7 @@ export default function CompassPanel({initialLanguage,widget=false}:{initialLang
     return ()=>{window.removeEventListener("message",message);window.removeEventListener("keydown",key)};
   },[widget,ready]);
   const reports = useRef<ReportControls>(null);
+  const displayedTurns=[...turns,...(submittedQuestion?[{question:submittedQuestion,answer:streamingAnswer,sources:[],suggestions:[],draft:false,answeredAt:0}]:[])];
   const suggestions:Topic[]=["projects","volunteer","funding","idea"];
   return <main lang={lang} className={"embed-panel"+(widget?" widget-mode":"")}>
     <header><img src="/forju/forju-compass-logo.png" alt="ForJu Compass"/>
@@ -73,14 +73,16 @@ export default function CompassPanel({initialLanguage,widget=false}:{initialLang
         <h2>{en?"Popular questions":"Beliebte Fragen"}</h2>
         <div className="suggestions">{suggestions.map(t=><button className={t} key={t} disabled={!ready||loading} onClick={()=>submit(prompts[t][en?1:0])}><i><Icon type={t}/></i><span>{prompts[t][en?1:0]}</span><b aria-hidden="true">→</b></button>)}</div>
       </section>
-      <div role="log" aria-live="polite" aria-relevant="additions">{turns.map((turn,i)=><article key={i}>
+      <div role="log" aria-live="polite" aria-relevant="additions text">{displayedTurns.map((turn,i)=><article key={i}>
         <div className="question-bubble"><p>{turn.question}</p><i><Icon type="user"/></i></div>
-        <div className="response"><i className="compass-avatar" aria-hidden="true"/><div>{turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={en}/> : <p>{turn.answer}</p>}</div></div>
-        {turn.limited&&<LimitedAnswer en={en}/>}
+        <div className="response"><i className="compass-avatar" aria-hidden="true"/><div>{turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={en}/> : <p>{turn.answer || (en?"Looking for an answer…":"Ich suche eine Antwort …")}</p>}</div></div>
+        {i<turns.length&&<>
         {!!turn.sources.length&&<nav className="read-more" aria-label={en?"Read more":"Mehr dazu"}>{turn.sources.map(s=><a className="fj-action fj-source" href={s.url} key={s.url} target="_blank" rel="noopener noreferrer"><span>{s.title}</span><span aria-hidden="true">↗</span></a>)}</nav>}
         <div className="answer-meta"><button type="button" className="report-answer" aria-haspopup="dialog" onClick={e=>reports.current?.reportAnswer(turn,e.currentTarget)}>{en?"Report this answer":"Diese Antwort melden"}</button>
         <time dateTime={new Date(turn.answeredAt).toISOString()}>{new Date(turn.answeredAt).toLocaleTimeString(lang,{hour:"2-digit",minute:"2-digit"})}</time></div>
         {i===turns.length-1 && !loading && !error && <ChatChoices choices={turn.suggestions} onChoose={submit}/>}
+        </>}
+        {i===turns.length-1&&showProjectAction&&<ProjectDraft conversationId={conversationId} key={conversationId} ready={ready} lang={lang} turns={turns} widget={widget}/>}
       </article>)}</div>
       {turns.length>0 && !loading && (()=>{
         const source=turns.at(-1)?.sources[0]?.url;
@@ -94,16 +96,14 @@ export default function CompassPanel({initialLanguage,widget=false}:{initialLang
           : source.includes("schulworkshops") ? [en?"Enquire about a school workshop":"Schulworkshop anfragen","mailto:anja.hofer@forju.at"] : null;
         return action && <a className="next-step" href={action[1].startsWith("mailto:") ? action[1] : "https://forju.at/"+(source.startsWith("https://forju.at/en/")?"en":"de")+action[1]} target="_blank" rel="noopener noreferrer">{action[0]} →</a>
       })()}
-      <ProjectDraft key={conversationId} ready={ready} lang={lang} turns={turns} widget={widget}/>
-      {loading&&<div role="status"><div className="question-bubble"><p>{submittedQuestion}</p></div>{en?"Looking for an answer…":"Ich suche eine Antwort …"}</div>}
-      {error&&<p role="alert">{en?"Your question could not be sent.":"Deine Frage konnte nicht gesendet werden."} <button onClick={()=>submit(submittedQuestion)}>{en?"Retry":"Erneut versuchen"}</button>{" · "}<a href={"https://forju.at/"+lang+"/kontakt"} target="_blank" rel="noopener noreferrer">{en?"Contact ForJu":"ForJu kontaktieren"}</a></p>}
+      {error&&<p role="alert">{en?"Your question could not be sent.":"Deine Frage konnte nicht gesendet werden."} <button onClick={()=>submit()}>{en?"Retry":"Erneut versuchen"}</button>{" · "}<a href={"https://forju.at/"+lang+"/kontakt"} target="_blank" rel="noopener noreferrer">{en?"Contact ForJu":"ForJu kontaktieren"}</a></p>}
     </div>
     <aside><i><Icon type="help"/></i><div><strong>{en?"Want to ask the team?":"Direkt mit ForJu sprechen?"}</strong><span>{en?"Our team can help you personally.":"Unser Team hilft dir gerne persönlich weiter."}</span></div><a className="fj-action" href={'https://forju.at/'+lang+'/kontakt'} target="_blank" rel="noopener noreferrer">{en?"Contact us":"Kontakt aufnehmen"} →</a></aside>
     <div className="panel-report">
       <FeedbackWidget key={conversationId} ready={ready} ref={reports} inline language={lang}/>
     </div>
     <form onSubmit={e=>{e.preventDefault();void submit()}}><div className="composer fj-field">
-      <input disabled={!ready} aria-label={en?"Your question":"Deine Frage"} type="text" maxLength={MAX_MESSAGE_LENGTH} value={question} onChange={e=>setQuestion(e.target.value)} placeholder={!ready?(en?"Opening Compass…":"Compass lädt …"):en?"Ask ForJu Compass…":"Stelle deine Frage an ForJu Compass …"}/>
+      <textarea rows={1} wrap="off" disabled={!ready} aria-label={en?"Your question":"Deine Frage"} maxLength={MAX_MESSAGE_LENGTH} value={question} onChange={e=>setQuestion(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void submit();}}} placeholder={!ready?(en?"Opening Compass…":"Compass lädt …"):en?"Ask ForJu Compass…":"Stelle deine Frage an ForJu Compass …"}/>
       <button className="send fj-action" type="submit" disabled={!ready||loading||!question.trim()} aria-label={en?"Send question":"Frage senden"}><Icon type="send"/></button></div>
       <small><span>{en?"ForJu Compass can make mistakes. Please check important information.":"ForJu Compass kann Fehler machen. Bitte prüfe wichtige Informationen."}</span><span className="beta-label">Beta</span></small>
     </form>

@@ -1948,5 +1948,421 @@
     "recordHashes": {
       "ehrenamt": "94ba415e532de8d109d99622cc3cfff15e5c8244176bc276fe29b361e6ef6a4d"
     }
+  },
+  "https://forju.at/de/projects": {
+    "url": "https://forju.at/de/projects",
+    "language": "de",
+    "title": "Projekte",
+    "dates": {
+      "published": null,
+      "modified": null
+    },
+    "passages": [
+      {
+        "heading": "Projekte › Unsere Projekte",
+        "text": "Unsere Projekte"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Bildung & Workshops",
+        "text": "Bildung & Workshops"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Bildung & Workshops",
+        "text": "Bildung & Workshops"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Schulworkshops",
+        "text": "Schulworkshops"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Schulworkshops",
+        "text": "Eintägige Workshops, die Schüler:innen in Wien in die Welt der Informatik und andere Fachbereiche einführen und Begeisterung für Bildung und Innovation wecken."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Schulworkshops",
+        "text": "Bildung & Workshops"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Seminare",
+        "text": "ForJu Seminare"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Seminare",
+        "text": "Seminare bieten tiefe Einblicke in Themen wie Forschungsförderungen und Pitchdeck-Erstellung, die an einem inspirierenden Ort mit Experten und Gleichgesinnten geteilt werden."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Wissenschaft & Beratung",
+        "text": "Wissenschaft & Beratung"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Wissenschaft & Beratung",
+        "text": "Wissenschaft & Beratung"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Interdisziplinäres Expert:innenboard",
+        "text": "Interdisziplinäres Expert:innenboard"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Interdisziplinäres Expert:innenboard",
+        "text": "Österreichs erstes großes Expert:innenboard, das interdisziplinäre Know-how aus allen Fachgebieten bietet, um Studierende und forschungsinteressierte Jugendliche zu unterstützen."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Interdisziplinäres Expert:innenboard",
+        "text": "Wissenschaft & Beratung"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Science-Beratung",
+        "text": "Science-Beratung"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Science-Beratung",
+        "text": "Individuelle Beratung für Jugendliche mit innovativen Forschungsideen, unterstützt durch Expert:innen, um Projekte voranzutreiben und weiterzuvermitteln."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Vernetzung & Community",
+        "text": "Vernetzung & Community"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Vernetzung & Community",
+        "text": "Vernetzung & Community"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Networking Events",
+        "text": "Networking Events"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Networking Events",
+        "text": "Events, die echte Gemeinschaftsbildung durch den Austausch zwischen Forschenden, Studierenden und Fachleuten aus verschiedenen Bereichen fördern."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Networking Events",
+        "text": "Vernetzung & Community"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Partnerpool",
+        "text": "ForJu Partnerpool"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Partnerpool",
+        "text": "Ein kooperatives Netzwerk, das Organisationen, Hochschulen und Unternehmen vereint, um engagierte Jugendliche in ihren Forschungsprojekten zu unterstützen und zu fördern."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Partnerpool",
+        "text": "Vernetzung & Community"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Podiumsdiskussionen",
+        "text": "Podiumsdiskussionen"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Podiumsdiskussionen",
+        "text": "Ein lebendiger Austausch innovativer Ideen bei Veranstaltungen, die nicht nur informieren, sondern auch inspirieren und zur aktiven Mitgestaltung einladen."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Medien & Wissen",
+        "text": "Medien & Wissen"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › Medien & Wissen",
+        "text": "Medien & Wissen"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Wissensbase",
+        "text": "ForJu Wissensbase"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Wissensbase",
+        "text": "Eine umfassende Informationsplattform für Forschende mit Ressourcen zu Förderungen, Anleitungen und Projektstrukturierung, die in Kooperation mit führenden Bildungsinstitutionen und Unternehmen erstellt wurde."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Wissensbase",
+        "text": "Medien & Wissen"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Podcast",
+        "text": "ForJu Podcast"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Podcast",
+        "text": "Ein gemütliches Kaffeehaus-Setting für unseren Podcast, der tiefgehende Einblicke in die Forschungswelt bietet und wissenschaftliche Inhalte in menschliche Geschichten umwandelt."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Podcast",
+        "text": "Hast du ein eigenes Projekt?"
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Podcast",
+        "text": "Erzähl uns davon – gemeinsam finden wir den Weg von der Idee zur Umsetzung."
+      },
+      {
+        "heading": "Projekte › Unsere Projekte › ForJu Podcast",
+        "text": "Jetzt spenden"
+      }
+    ],
+    "forms": [],
+    "links": [
+      {
+        "url": "https://forju.at/de/projects/schulworkshops",
+        "label": "Bildung & WorkshopsSchulworkshopsEintägige Workshops, die Schüler:innen in Wien in die Welt der Informatik und andere Fachbereiche einführen und Begeisterung für Bildung und Innovation wecken."
+      },
+      {
+        "url": "https://forju.at/de/projects/seminare",
+        "label": "Bildung & WorkshopsForJu SeminareSeminare bieten tiefe Einblicke in Themen wie Forschungsförderungen und Pitchdeck-Erstellung, die an einem inspirierenden Ort mit Experten und Gleichgesinnten geteilt werden."
+      },
+      {
+        "url": "https://forju.at/de/projects/interdisziplinares-expert-innenboard",
+        "label": "Wissenschaft & BeratungInterdisziplinäres Expert:innenboardÖsterreichs erstes großes Expert:innenboard, das interdisziplinäre Know-how aus allen Fachgebieten bietet, um Studierende und forschungsinteressierte Jugendliche zu unterstützen."
+      },
+      {
+        "url": "https://forju.at/de/projects/science-beratung",
+        "label": "Wissenschaft & BeratungScience-BeratungIndividuelle Beratung für Jugendliche mit innovativen Forschungsideen, unterstützt durch Expert:innen, um Projekte voranzutreiben und weiterzuvermitteln."
+      },
+      {
+        "url": "https://forju.at/de/projects/networking-events",
+        "label": "Vernetzung & CommunityNetworking EventsEvents, die echte Gemeinschaftsbildung durch den Austausch zwischen Forschenden, Studierenden und Fachleuten aus verschiedenen Bereichen fördern."
+      },
+      {
+        "url": "https://forju.at/de/projects/forju-partnerpool",
+        "label": "Vernetzung & CommunityForJu PartnerpoolEin kooperatives Netzwerk, das Organisationen, Hochschulen und Unternehmen vereint, um engagierte Jugendliche in ihren Forschungsprojekten zu unterstützen und zu fördern."
+      },
+      {
+        "url": "https://forju.at/de/projects/podiumsdiskussionen",
+        "label": "Vernetzung & CommunityPodiumsdiskussionenEin lebendiger Austausch innovativer Ideen bei Veranstaltungen, die nicht nur informieren, sondern auch inspirieren und zur aktiven Mitgestaltung einladen."
+      },
+      {
+        "url": "https://forju.at/de/projects/wissensbase",
+        "label": "Medien & WissenForJu WissensbaseEine umfassende Informationsplattform für Forschende mit Ressourcen zu Förderungen, Anleitungen und Projektstrukturierung, die in Kooperation mit führenden Bildungsinstitutionen und Unternehmen erstellt wurde."
+      },
+      {
+        "url": "https://forju.at/de/projects/podcast",
+        "label": "Medien & WissenForJu PodcastEin gemütliches Kaffeehaus-Setting für unseren Podcast, der tiefgehende Einblicke in die Forschungswelt bietet und wissenschaftliche Inhalte in menschliche Geschichten umwandelt."
+      },
+      {
+        "url": "https://forju.at/de/kontakt?intent=projekt",
+        "label": "Hast du ein eigenes Projekt?Erzähl uns davon – gemeinsam finden wir den Weg von der Idee zur Umsetzung.Projekt einreichen"
+      },
+      {
+        "url": "https://forju.at/de/spenden",
+        "label": "Jetzt spenden"
+      }
+    ],
+    "contentHash": "3ef18d6811cae4a66dbdfb315ba06a4ad2fa5c939be6fce330a10daa89b89eff",
+    "extractor": "structured-main-fallback",
+    "reviewStatus": "pending-human-review",
+    "resolvedUrl": "https://forju.at/de/projects",
+    "status": "reviewed",
+    "httpStatus": 200,
+    "reviewedAt": "2026-11-27",
+    "recordHashes": {
+      "projekte": "3ef18d6811cae4a66dbdfb315ba06a4ad2fa5c939be6fce330a10daa89b89eff"
+    }
+  },
+  "https://forju.at/en/projects": {
+    "url": "https://forju.at/en/projects",
+    "language": "en",
+    "title": "Projects",
+    "dates": {
+      "published": null,
+      "modified": null
+    },
+    "passages": [
+      {
+        "heading": "Projects › Our projects",
+        "text": "Our projects"
+      },
+      {
+        "heading": "Projects › Our projects › Education & Workshops",
+        "text": "Education & Workshops"
+      },
+      {
+        "heading": "Projects › Our projects › Education & Workshops",
+        "text": "Education & Workshops"
+      },
+      {
+        "heading": "Projects › Our projects › School Workshops",
+        "text": "School Workshops"
+      },
+      {
+        "heading": "Projects › Our projects › School Workshops",
+        "text": "One-day workshops that introduce pupils in Vienna to the world of computer science and other subject areas, and inspire a passion for education and innovation."
+      },
+      {
+        "heading": "Projects › Our projects › School Workshops",
+        "text": "Education & Workshops"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Seminars",
+        "text": "ForJu Seminars"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Seminars",
+        "text": "The seminars offer in-depth insights into topics such as research funding and pitch deck creation, shared in an inspiring setting with experts and like-minded people."
+      },
+      {
+        "heading": "Projects › Our projects › Science & Advisory",
+        "text": "Science & Advisory"
+      },
+      {
+        "heading": "Projects › Our projects › Science & Advisory",
+        "text": "Science & Advisory"
+      },
+      {
+        "heading": "Projects › Our projects › Interdisciplinary Expert Panel",
+        "text": "Interdisciplinary Expert Panel"
+      },
+      {
+        "heading": "Projects › Our projects › Interdisciplinary Expert Panel",
+        "text": "Austria’s first major panel of experts, offering interdisciplinary expertise across all specialist fields to support students and young people interested in research."
+      },
+      {
+        "heading": "Projects › Our projects › Interdisciplinary Expert Panel",
+        "text": "Science & Advisory"
+      },
+      {
+        "heading": "Projects › Our projects › Science Consultancy",
+        "text": "Science Consultancy"
+      },
+      {
+        "heading": "Projects › Our projects › Science Consultancy",
+        "text": "Personalised advice for young people with innovative research ideas, supported by experts, to help them develop and promote their projects."
+      },
+      {
+        "heading": "Projects › Our projects › Networking & Community",
+        "text": "Networking & Community"
+      },
+      {
+        "heading": "Projects › Our projects › Networking & Community",
+        "text": "Networking & Community"
+      },
+      {
+        "heading": "Projects › Our projects › Networking Events",
+        "text": "Networking Events"
+      },
+      {
+        "heading": "Projects › Our projects › Networking Events",
+        "text": "Events that foster genuine community-building through exchanges between researchers, students and experts from various fields."
+      },
+      {
+        "heading": "Projects › Our projects › Networking Events",
+        "text": "Networking & Community"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Partner Pool",
+        "text": "ForJu Partner Pool"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Partner Pool",
+        "text": "A collaborative network that brings together organisations, universities and businesses to support and encourage committed young people in their research projects."
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Partner Pool",
+        "text": "Networking & Community"
+      },
+      {
+        "heading": "Projects › Our projects › Panel discussions",
+        "text": "Panel discussions"
+      },
+      {
+        "heading": "Projects › Our projects › Panel discussions",
+        "text": "A lively exchange of innovative ideas at events that not only inform but also inspire and encourage active participation."
+      },
+      {
+        "heading": "Projects › Our projects › Media & Knowledge",
+        "text": "Media & Knowledge"
+      },
+      {
+        "heading": "Projects › Our projects › Media & Knowledge",
+        "text": "Media & Knowledge"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Knowledge Base",
+        "text": "ForJu Knowledge Base"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Knowledge Base",
+        "text": "A comprehensive information platform for researchers, offering resources on funding, guidance and project structuring, created in collaboration with leading educational institutions and companies."
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Knowledge Base",
+        "text": "Media & Knowledge"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Podcast",
+        "text": "ForJu Podcast"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Podcast",
+        "text": "A cosy coffee house setting for our podcast, which offers in-depth insights into the world of research and transforms scientific content into human stories."
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Podcast",
+        "text": "Got a project of your own?"
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Podcast",
+        "text": "Tell us about it – together we'll find the way from idea to reality."
+      },
+      {
+        "heading": "Projects › Our projects › ForJu Podcast",
+        "text": "Donate now"
+      }
+    ],
+    "forms": [],
+    "links": [
+      {
+        "url": "https://forju.at/en/projects/schulworkshops",
+        "label": "Education & WorkshopsSchool WorkshopsOne-day workshops that introduce pupils in Vienna to the world of computer science and other subject areas, and inspire a passion for education and innovation."
+      },
+      {
+        "url": "https://forju.at/en/projects/seminare",
+        "label": "Education & WorkshopsForJu SeminarsThe seminars offer in-depth insights into topics such as research funding and pitch deck creation, shared in an inspiring setting with experts and like-minded people."
+      },
+      {
+        "url": "https://forju.at/en/projects/interdisziplinares-expert-innenboard",
+        "label": "Science & AdvisoryInterdisciplinary Expert PanelAustria’s first major panel of experts, offering interdisciplinary expertise across all specialist fields to support students and young people interested in research."
+      },
+      {
+        "url": "https://forju.at/en/projects/science-beratung",
+        "label": "Science & AdvisoryScience ConsultancyPersonalised advice for young people with innovative research ideas, supported by experts, to help them develop and promote their projects."
+      },
+      {
+        "url": "https://forju.at/en/projects/networking-events",
+        "label": "Networking & CommunityNetworking EventsEvents that foster genuine community-building through exchanges between researchers, students and experts from various fields."
+      },
+      {
+        "url": "https://forju.at/en/projects/forju-partnerpool",
+        "label": "Networking & CommunityForJu Partner PoolA collaborative network that brings together organisations, universities and businesses to support and encourage committed young people in their research projects."
+      },
+      {
+        "url": "https://forju.at/en/projects/podiumsdiskussionen",
+        "label": "Networking & CommunityPanel discussionsA lively exchange of innovative ideas at events that not only inform but also inspire and encourage active participation."
+      },
+      {
+        "url": "https://forju.at/en/projects/wissensbase",
+        "label": "Media & KnowledgeForJu Knowledge BaseA comprehensive information platform for researchers, offering resources on funding, guidance and project structuring, created in collaboration with leading educational institutions and companies."
+      },
+      {
+        "url": "https://forju.at/en/projects/podcast",
+        "label": "Media & KnowledgeForJu PodcastA cosy coffee house setting for our podcast, which offers in-depth insights into the world of research and transforms scientific content into human stories."
+      },
+      {
+        "url": "https://forju.at/en/kontakt?intent=projekt",
+        "label": "Got a project of your own?Tell us about it – together we'll find the way from idea to reality.Submit a project"
+      },
+      {
+        "url": "https://forju.at/en/spenden",
+        "label": "Donate now"
+      }
+    ],
+    "contentHash": "25491d1f2436ed9277052cd31e5755836b223aca17d4a3a90a78ef371b34f64b",
+    "extractor": "structured-main-fallback",
+    "reviewStatus": "pending-human-review",
+    "resolvedUrl": "https://forju.at/en/projects",
+    "status": "reviewed",
+    "httpStatus": 200,
+    "reviewedAt": "2026-11-27",
+    "recordHashes": {
+      "projekte": "25491d1f2436ed9277052cd31e5755836b223aca17d4a3a90a78ef371b34f64b"
+    }
   }
 }

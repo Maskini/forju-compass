@@ -24,11 +24,18 @@ test.beforeEach(async ({ context, baseURL }) => {
   });
 });
 
+// Click as a visitor would before typing. Firefox's automated fill can insert
+// nothing when focus is still in the host shadow root rather than its iframe.
+async function fillField(field,value){
+  await field.click();
+  await field.fill(value);
+  await expect(field).toHaveValue(value);
+}
 async function ask(panel, question, observer) {
   const turns = panel.locator('[role=log] article');
   const index = await turns.count();
   const input = panel.getByRole('textbox', { name: /^(?:Deine Frage|Your question)$/ });
-  await input.fill(question);
+  await fillField(input,question);
   // Longer multi-turn trials separate HTTP completion from rendering. Record
   // request time instead of treating a shared-container delay as a missing UI.
   const started = performance.now();
@@ -41,7 +48,7 @@ async function ask(panel, question, observer) {
     expect(response.status()).toBe(200);
   }
   const turn = turns.nth(index);
-  await expect(turn.locator('.response p')).toBeVisible();
+  await expect(turn.locator('.answer-meta')).toBeVisible();
   return turn;
 }
 async function checkAccessibility(page, info) {
@@ -103,13 +110,13 @@ for(const scenario of [
     const host=page.locator('forju-compass-widget');await host.locator('.launcher').click();await host.locator('.welcome .start').click();panel=host.frameLocator('iframe');
   }else await page.goto('/embed?lang='+scenario.lang);
   const requests=[];page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/api/chat')requests.push(r.postDataJSON())});
-  const idea=en?'Our class wants to measure air quality.':'Unsere Klasse möchte die Luftqualität messen.';
+  const idea=en?'Our class wants to investigate air quality.':'Unsere Klasse möchte die Luftqualität untersuchen.';
   await ask(panel,idea);
   await panel.locator('.draft-launch').click();
   const form=panel.locator('.project-draft dialog');
-  await form.getByLabel(en?'Project title':'Projekttitel',{exact:true}).fill('Clear test project');
+  await fillField(form.getByLabel(en?'Project title':'Projekttitel',{exact:true}),'Clear test project');
   await form.getByRole('button',{name:en?'← Back to chat':'← Zurück zum Chat',exact:true}).click();
-  const input=panel.getByRole('textbox',{name:en?'Your question':'Deine Frage',exact:true});await input.fill('Unsent text');
+  const input=panel.getByRole('textbox',{name:en?'Your question':'Deine Frage',exact:true});await fillField(input,'Unsent text');
   const trigger=scenario.widget?page.locator('forju-compass-widget .clear'):panel.getByRole('button',{name:label,exact:true});
   await expect(trigger).toBeInViewport();await trigger.focus();await trigger.press('Enter');
   const dialog=panel.locator('.clear-chat-dialog');
@@ -123,11 +130,12 @@ for(const scenario of [
   await trigger.click();await dialog.getByRole('button',{name:label,exact:true}).click();
   await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
   await expect(panel.locator('[role=log] article')).toHaveCount(0);await expect(input).toHaveValue('');
+  await expect(panel.locator('.draft-launch')).toHaveCount(0);
+  await ask(panel,en?'What projects does ForJu offer?':'Welche Projekte gibt es bei ForJu?');
   await panel.locator('.draft-launch').click();
   await expect(form.getByLabel(en?'Project title':'Projekttitel',{exact:true})).toHaveValue('');
   await expect(form.getByLabel(en?'Short description':'Kurze Beschreibung',{exact:true})).toHaveValue('');
   await form.getByRole('button',{name:en?'← Back to chat':'← Zurück zum Chat',exact:true}).click();
-  await ask(panel,en?'Hello':'Hallo');
   expect(requests.at(-1).history).toEqual([]);expect(requests.at(-1).topic).toBeUndefined();
   if(scenario.widget){
     const host=page.locator('forju-compass-widget');await host.locator('.close').click();await host.locator('.launcher').click();
@@ -138,18 +146,20 @@ for(const scenario of [
 test('A delayed project-close event preserves the visitor’s new composer focus',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/embed?lang=de');
+  await ask(page,'Welche Projekte gibt es bei ForJu?');
   await page.locator('.draft-launch').click();
   const form=page.locator('.project-draft dialog');
   await form.getByRole('button',{name:'← Zurück zum Chat',exact:true}).click();
   await expect(form).not.toBeVisible();
   const input=page.getByRole('textbox',{name:'Deine Frage',exact:true});
-  await input.fill('Hallo');
+  await fillField(input,'Hallo');
   // Reproduce delivery of the native close notification after the visitor
   // has moved on. Browser scheduling made this race intermittent in the full run.
   await form.evaluate(dialog=>dialog.dispatchEvent(new Event('close')));
   await expect(input).toBeFocused();
   await input.press('Enter');
-  await expect(page.locator('[role=log] article .response p')).toBeVisible();
+  await expect(page.locator('[role=log] article')).toHaveCount(2);
+  await expect(page.locator('[role=log] article').last().locator('.response p')).toBeVisible();
   await expect(form).not.toBeVisible();
 });
 
@@ -161,25 +171,27 @@ test('Clear conversation cancels a pending answer without reviving old context',
     await route.fulfill({json:{answer:body.message==='Old question'?'Late old answer':'Fresh answer',sources:[],mode:'library'}}).catch(()=>{});
   });
   await page.goto('/embed?lang=en');const input=page.getByRole('textbox',{name:'Your question',exact:true});
-  await input.fill('Old question');await input.press('Enter');await expect.poll(()=>requests.length).toBe(1);
+  await fillField(input,'Old question');await input.press('Enter');await expect.poll(()=>requests.length).toBe(1);
   await page.getByRole('button',{name:'Clear conversation',exact:true}).click();
   await page.locator('.clear-chat-dialog').getByRole('button',{name:'Clear conversation',exact:true}).click();
   await expect(input).toHaveValue('');await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
-  await input.fill('New question');await input.press('Enter');await expect.poll(()=>requests.length).toBe(2);
+  await fillField(input,'New question');await input.press('Enter');await expect.poll(()=>requests.length).toBe(2);
   expect(requests[1].history).toEqual([]);expect(requests[1].topic).toBeUndefined();releaseOld();
   await expect(page.getByRole('button',{name:'Send question',exact:true})).toBeDisabled();releaseNew();
   await expect(page.locator('[role=log] article')).toHaveCount(1);await expect(page.locator('[role=log]')).toContainText('Fresh answer');
   await expect(page.locator('[role=log]')).not.toContainText('Old question');await expect(page.locator('main').getByRole('alert')).toHaveCount(0);
 });
 
-test('Clear conversation on the homepage leaves another visitor untouched',async({page,context})=>{
+test('Clear conversation on the homepage leaves another visitor untouched',async({page,browser,baseURL})=>{
   await page.goto('/');const input=page.getByRole('textbox',{name:'Frage an ForJu Compass',exact:true});
-  await input.fill('Hallo');await input.press('Enter');await expect(page.locator('.chat-turn')).toHaveCount(1);
-  const other=await context.newPage();await other.goto('/embed?lang=de');await ask(other,'Mein Name ist Noor');
+  await fillField(input,'Hallo');await input.press('Enter');await expect(page.locator('.chat-turn')).toHaveCount(1);
+  const otherContext=await browser.newContext();
+  await otherContext.route('**/*',r=>new URL(r.request().url()).origin===baseURL?r.continue():r.abort());
+  const other=await otherContext.newPage();await other.goto(baseURL+'/embed?lang=de');await ask(other,'Mein Name ist Noor');
   await page.getByRole('button',{name:'Gespräch löschen',exact:true}).click();
   await page.locator('.clear-chat-dialog').getByRole('button',{name:'Gespräch löschen',exact:true}).click();
   await expect(page.locator('.chat-turn')).toHaveCount(0);await expect(input).toHaveValue('');
-  await expect(other.locator('[role=log] article')).toHaveCount(1);await expect(other.locator('[role=log]')).toContainText('Noor');await other.close();
+  await expect(other.locator('[role=log] article')).toHaveCount(1);await expect(other.locator('[role=log]')).toContainText('Noor');await otherContext.close();
 });
 
 for (const scenario of [
@@ -248,7 +260,7 @@ test('English: edit and copy an equipment email with the visitor’s month', asy
   expect(answer, 'Keep the enquiry with the equipment team').not.toMatch(/presse@|press contact/i);
   await follow.getByRole('button',{name:'Edit draft'}).click();
   const edited = answer.replace('March','April');
-  await follow.getByRole('textbox',{name:'Your email draft'}).fill(edited);
+  await fillField(follow.getByRole('textbox',{name:'Your email draft'}),edited);
   await follow.getByRole('button',{name:'Done editing'}).click();
   const mail = new URL(await follow.getByRole('link',{name:'Open in email app'}).getAttribute('href'));
   expect(mail.pathname).toEqual('office@forju.at');
@@ -293,7 +305,7 @@ test('Separate website origin: open the widget by keyboard, ask, close and resum
   const compactWidth = (await drawer.boundingBox()).width;
   expect(compactWidth).toBe(430);
   const question = panel.getByRole('textbox',{name:'Your question'});
-  await question.fill('Unsent classroom question');
+  await fillField(question,'Unsent classroom question');
   await host.getByRole('button',{name:'Expand chat',exact:true}).click();
   await expect.poll(async ()=>(await drawer.boundingBox()).width).toBeGreaterThan(compactWidth);
   await expect(question).toHaveValue('Unsent classroom question');
@@ -349,6 +361,7 @@ test('Accessibility: mobile project draft open', async ({page},info) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/embed?lang=en');
   await page.locator('html[lang=en]').waitFor();
+  await ask(page,'What projects does ForJu offer?');
   await page.getByRole('button',{name:/tell us about your project/i}).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await checkAccessibility(page,info);
@@ -357,11 +370,11 @@ test('Accessibility: mobile project draft open', async ({page},info) => {
 test('Standalone homepage: turn a school workshop enquiry into a German email', async ({page}) => {
   await page.goto('/');
   const input = page.getByRole('textbox',{name:'Frage an ForJu Compass'});
-  await input.fill('Kann unsere Klasse in Graz einen Workshop zum Klima machen?');
+  await fillField(input,'Kann unsere Klasse in Graz einen Workshop zum Klima machen?');
   await input.press('Enter');
   const turns = page.locator('.chat-turn');
   await expect(turns.first().locator('a[href="https://forju.at/de/projects/schulworkshops"]').first()).toBeVisible();
-  await input.fill('Kannst du mir dafür eine E-Mail formulieren?');
+  await fillField(input,'Kannst du mir dafür eine E-Mail formulieren?');
   await input.press('Enter');
   const draft = turns.nth(1);
   await expect(draft.locator('.chat-answer')).toContainText('für unsere Klasse in Graz');
@@ -478,9 +491,10 @@ test('English phone widget: one Send, retained draft on failure, stable retry an
   });
   expect(art.size).toBeCloseTo(28, 3);expect(art.dx).toBeLessThan(1);expect(art.dy).toBeLessThan(1);
   await panel.getByRole('button',{name:'Back to chat',exact:true}).click();
+  await ask(panel,'What projects does ForJu offer?');
   await panel.getByRole('button',{name:/tell us about your project/i}).click();
   const review=panel.getByRole('dialog');
-  await review.getByLabel('Project title',{exact:true}).fill('Testing our school pond');
+  await fillField(review.getByLabel('Project title',{exact:true}),'Testing our school pond');
   for(let i=0;i<5;i++) {
     await expect(review.getByRole('button',{name:/skip/i})).toHaveCount(0);
     await review.getByRole('button',{name:/^Continue/}).click();
@@ -524,16 +538,19 @@ test('German desktop: keep the project in the form while offline, then send when
     // readiness signal. Wait for streamed HTML before checking SSR state.
     await expect(report).toBeAttached({timeout:15000});
     await expect(report).toBeDisabled();
-    await expect(start).toBeDisabled();
+    await expect(start).toHaveCount(0);
   } finally {
     loadScripts();
   }
   await expect(report).toBeEnabled();
   await expect(report.locator('svg')).toHaveCount(0);
+  await fillField(page.getByRole('textbox',{name:'Frage an ForJu Compass',exact:true}),'Welche Projekte gibt es bei ForJu?');
+  await page.getByRole('button',{name:'Frage senden',exact:true}).click();
+  await expect(start).toBeVisible();
   await start.click();
   const review = page.getByRole('dialog');
   await expect(review.getByRole('status')).toContainText('Du kannst deine Projektangaben vorbereiten. Senden ist derzeit nicht möglich.');
-  await review.getByLabel('Projekttitel', {exact:true}).fill('Luftqualität in der Klasse');
+  await fillField(review.getByLabel('Projekttitel', {exact:true}),'Luftqualität in der Klasse');
   for (let step = 0; step < 5; step++) await review.getByRole('button', {name:/^Weiter/}).click();
   await expect(review.getByRole('link')).toHaveCount(0);
   await expect(review.getByRole('button', {name:'Entwurf kopieren'})).toHaveCount(0);
@@ -579,10 +596,10 @@ for (const scenario of [
   const form=panel.getByRole('dialog');
   await expect(form.getByLabel(scenario.description,{exact:true})).toHaveValue(scenario.idea);
   await expect(form.getByLabel(scenario.titleLabel,{exact:true})).toHaveValue('');
-  await form.getByLabel(scenario.titleLabel,{exact:true}).fill(scenario.title);
+  await fillField(form.getByLabel(scenario.titleLabel,{exact:true}),scenario.title);
   await form.getByRole('checkbox',{name:scenario.goal,exact:true}).check();
   await form.getByRole('button',{name:scenario.next}).click();
-  await form.getByLabel(scenario.audience,{exact:true}).fill(scenario.audienceText);
+  await fillField(form.getByLabel(scenario.audience,{exact:true}),scenario.audienceText);
   await form.getByRole('button',{name:scenario.backChat}).click();
   await expect(form).not.toBeVisible();
   await expect(panel.locator('[role=log] article')).toHaveCount(1);
@@ -650,7 +667,7 @@ test('Floating widget: drag, keyboard positions, page scroll and resume across l
   const origin='https://compass.example.test',hostURL='https://www.forju.at/moving-chat-preview';
   await context.route(origin+'/**',async route=>{
     const url=new URL(route.request().url());
-    if(route.request().method()!=='GET')return route.abort();
+    if(route.request().method()!=='GET' && !(route.request().method()==='POST' && url.pathname==='/api/chat'))return route.abort();
     const response=await route.fetch({url:baseURL+url.pathname+url.search,maxRedirects:0});await route.fulfill({response});
   });
   await context.route(hostURL,route=>route.fulfill({contentType:'text/html; charset=utf-8',body:`<!doctype html><html lang="de"><title>Website-Vorschau</title><body style="margin:0;background:#fcf8f2"><main style="min-height:300vh;padding:40px"><h1>Website-Vorschau</h1><p>Eine separate Testseite für das verschiebbare Compass-Fenster.</p><button>Website-Aktion</button></main><script defer src="${origin}/compass-widget.js"></script></body></html>`}));
@@ -658,7 +675,8 @@ test('Floating widget: drag, keyboard positions, page scroll and resume across l
   const host=page.locator('forju-compass-widget'),drawer=host.locator('.drawer'),handle=host.getByRole('button',{name:'Chat verschieben',exact:true});
   await host.locator('.launcher').click();await host.locator('.welcome .start').click();
   const panel=host.frameLocator('iframe'),input=panel.getByRole('textbox',{name:'Deine Frage',exact:true});
-  await input.fill('Noch nicht gesendete Schulworkshop-Frage');
+  await ask(panel,'Welche Projekte gibt es bei ForJu?');
+  await fillField(input,'Noch nicht gesendete Schulworkshop-Frage');
   const before=await drawer.boundingBox(),grip=await handle.boundingBox();
   await page.mouse.move(grip.x+grip.width/2,grip.y+grip.height/2);await page.mouse.down();
   await page.mouse.move(grip.x+grip.width/2-500,grip.y+grip.height/2+60,{steps:8});await page.mouse.up();
@@ -717,9 +735,9 @@ for(const s of [{lang:'de',width:1440},{lang:'en',width:390}])test(`Leaving the 
   await page.goto(hostURL);
   const host=page.locator('forju-compass-widget'),drawer=host.locator('.drawer'),panel=host.frameLocator('iframe');
   await host.locator('.launcher').click();await host.locator('.welcome .start').click();
-  await ask(panel,en?'Which workshops do you offer for schools?':'Welche Workshops bietet ihr für Schulen an?');
+  await ask(panel,en?'What projects does ForJu offer?':'Welche Projekte gibt es bei ForJu?');
   const input=panel.getByRole('textbox',{name:en?'Your question':'Deine Frage',exact:true});
-  await input.fill('Unsent visitor question');
+  await fillField(input,'Unsent visitor question');
   const original=await drawer.boundingBox();
   if(s.width>640){
     await host.locator('.move').press('ArrowLeft');
@@ -755,13 +773,13 @@ for(const s of [{lang:'de',width:1440},{lang:'en',width:390}])test(`Leaving the 
   await input.click();await expect(drawer).toBeVisible();
   await panel.locator('.draft-launch').click();
   const project=panel.locator('.project-draft dialog');
-  await project.getByLabel(en?'Project title':'Projekttitel',{exact:true}).fill('Preserved class project');
+  await fillField(project.getByLabel(en?'Project title':'Projekttitel',{exact:true}),'Preserved class project');
   await leaveAndReturn('pagehide');await expect(project).not.toBeVisible();
   await panel.locator('.draft-launch').click();await expect(project.getByLabel(en?'Project title':'Projekttitel',{exact:true})).toHaveValue('Preserved class project');
   await project.getByRole('button',{name:en?'← Back to chat':'← Zurück zum Chat',exact:true}).click();
   await panel.getByRole('button',{name:en?'Report a problem':'Problem melden',exact:true}).click();
   const report=panel.locator('#feedback-drawer');
-  await report.locator('textarea').fill('Synthetic report retained after leaving the page.');
+  await fillField(report.locator('textarea'),'Synthetic report retained after leaving the page.');
   await leaveAndReturn();await expect(report).not.toBeVisible();
   await panel.getByRole('button',{name:en?'Report a problem':'Problem melden',exact:true}).click();
   await expect(report.locator('textarea')).toHaveValue('Synthetic report retained after leaving the page.');

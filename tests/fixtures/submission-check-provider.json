@@ -1,0 +1,26 @@
+{
+  "language": "en",
+  "topic": "ressourcen",
+  "paragraphs": [
+    {
+      "text": "I can’t send the enquiry or confirm that it arrived. Please paste the wording into ForJu’s resources enquiry and use that form’s Send button; only the resulting confirmation can show whether it was submitted. You can also ask there about a suitable CO₂ meter, availability and any borrowing cost.",
+      "kind": "fact",
+      "evidence": [
+        {
+          "id": "ressourcen",
+          "passage": 0
+        },
+        {
+          "id": "ressourcen",
+          "passage": 2
+        }
+      ]
+    }
+  ],
+  "readMore": [
+    {
+      "id": "ressourcen",
+      "link": "request"
+    }
+  ]
+}

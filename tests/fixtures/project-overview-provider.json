@@ -1,0 +1,51 @@
+{
+  "language": "de",
+  "topic": "projekte",
+  "paragraphs": [
+    {
+      "text": "Auf der öffentlichen Website nennt ForJu unter anderem Schulworkshops, die ForJu Wissensbase und Networking Events. Außerdem werden Seminare, Podiumsdiskussionen, individuelle Science-Beratung und ein interdisziplinäres Expert:innenboard beschrieben. Bei mehreren dieser Angebote sind aktuelle Termine, Preise oder freie Plätze nicht bestätigt.",
+      "kind": "fact",
+      "evidence": [
+        {
+          "id": "projekte",
+          "passage": 0
+        },
+        {
+          "id": "seminare",
+          "passage": 0
+        },
+        {
+          "id": "podium",
+          "passage": 0
+        },
+        {
+          "id": "science-beratung",
+          "passage": 0
+        },
+        {
+          "id": "expert-board",
+          "passage": 0
+        }
+      ]
+    },
+    {
+      "text": "Wenn du ein bestimmtes Ziel hast – etwa selbst forschen, an einem Workshop teilnehmen oder Kontakte beziehungsweise Unterstützung für eine Idee finden – kann ich dir die passendsten Angebote genauer erklären.",
+      "kind": "guidance",
+      "evidence": []
+    }
+  ],
+  "readMore": [
+    {
+      "id": "projekte",
+      "link": "page"
+    },
+    {
+      "id": "seminare",
+      "link": "page"
+    },
+    {
+      "id": "science-beratung",
+      "link": "request"
+    }
+  ]
+}

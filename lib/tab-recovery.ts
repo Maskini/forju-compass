@@ -19,6 +19,7 @@ export const chatRecoverySchema = z.object({
 });
 export type ChatRecovery = z.infer<typeof chatRecoverySchema>;
 export const projectRecoverySchema = z.object({
+  conversationId:z.string().max(80).optional(),
   draftLang:lang, step:z.number().int().min(-1).max(5), fields:z.array(z.string().max(16000)).length(7),
   goals:z.array(z.number().int().min(0).max(5)).max(6),custom:z.string().max(16000),seeded:z.boolean(),
   delivery:z.object({reply:z.string().max(254),key:z.union([z.literal(""),z.uuid()]),

@@ -1,7 +1,6 @@
 "use client";
 
 import {SessionNotice} from "@/app/components/session-notice";
-import {LimitedAnswer} from "@/app/components/limited-answer";
 import {EnquiryDraft} from "@/app/components/enquiry-draft";
 import {ChatChoices} from "@/app/components/chat-choices";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -109,7 +108,7 @@ export default function Home() {
   const official = (path = "") => `https://forju.at/${language}${path}`;
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const switchLanguage = setAppLanguage;
-  const {ready,question,setQuestion,submittedQuestion,turns,transcript,loading,error,latestSources,submit,conversationId,clearConversation} = useCompassChat(language);
+  const {ready,question,setQuestion,submittedQuestion,turns,transcript,loading,error,streamingAnswer,showProjectAction,latestSources,submit,conversationId,clearConversation} = useCompassChat(language);
   return (
     <main className="compass-page">
       <Script src="/compass-widget.js" data-welcome="closed" strategy="afterInteractive" />
@@ -242,7 +241,8 @@ export default function Home() {
               <SearchIcon />
             </span>
 
-            <input
+            <textarea rows={1} wrap="off"
+              onKeyDown={event=>{if(event.key==="Enter"&&!event.shiftKey&&!event.nativeEvent.isComposing){event.preventDefault();void submit();}}}
               maxLength={MAX_MESSAGE_LENGTH}
               value={question}
               onChange={(event) =>
@@ -313,11 +313,11 @@ export default function Home() {
                 {turns.length === 0 && !submittedQuestion && (
                   <p>{t("Du hast eine Idee und möchtest weiterkommen? ForJu verbindet junge Menschen mit Wissen, Mentor:innen und Möglichkeiten. Frag Compass, welche Unterstützung zu deinem Vorhaben passt.")}</p>
                 )}
-                {turns.map((turn, index) => (
+                {[...turns,...(submittedQuestion?[{question:submittedQuestion,answer:streamingAnswer,sources:[],suggestions:[],draft:false,answeredAt:0}]:[])].map((turn, index) => (
                   <div className="chat-turn" key={index}>
                     <p className="answer-copy__question">{t("Du")}: {turn.question}</p>
-                    {turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={language==="en"}/> : <p className="chat-answer">{turn.answer}</p>}
-                    {turn.limited&&<LimitedAnswer en={language==="en"}/>}
+                    {turn.draft ? <EnquiryDraft answer={turn.answer} recipient={turn.recipient} en={language==="en"}/> : <p className="chat-answer">{turn.answer || t("ForJu Compass sucht eine Antwort auf")+" …"}</p>}
+                    {index<turns.length&&<>
         <button type="button" className="report-answer" aria-haspopup="dialog" onClick={e=>reports.current?.reportAnswer(turn,e.currentTarget)}>{language==="en"?"Report this answer":"Diese Antwort melden"}</button>
                     <KnowledgeFeedback question={turn.question} language={language} />
                     {turn.sources.length > 0 && (
@@ -329,14 +329,14 @@ export default function Home() {
                       </div>
                     )}
         {index===turns.length-1 && !loading && !error && <ChatChoices choices={turn.suggestions} onChoose={submit}/>}
+                    </>}
+                    {index===turns.length-1&&showProjectAction&&<ProjectDraft conversationId={conversationId} ready={ready} key={conversationId} lang={language} turns={turns}/>}
                   </div>
                 ))}
-                {loading && <p>{t("ForJu Compass sucht eine Antwort auf")} „{submittedQuestion}“ …</p>}
                 {error && <div role="alert"><p className="chat-error">{t(error)}</p>
-                  <button type="button" className="retry-button" onClick={() => submit(submittedQuestion)} disabled={!ready || loading}>{t("Erneut versuchen")}</button>
+                  <button type="button" className="retry-button" onClick={() => submit()} disabled={!ready || loading}>{t("Erneut versuchen")}</button>
                 </div>}
               </div>
-              <ProjectDraft ready={ready} key={conversationId} lang={language} turns={turns}/>
               {turns.length === 0 && !loading && !error && <a className="answer-cta" href={official("/services")} target="_blank" rel="noopener noreferrer">{t("Mehr erfahren")} <ChevronIcon /></a>}
               <SessionNotice language={language}/>
               <ClearConversation ready={ready} language={language} onClear={clearConversation} showLabel/>

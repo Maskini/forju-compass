@@ -16,6 +16,22 @@ const workshopGuide = createWorkshopGuide(knowledgeCatalog);
 const enquiryTopic = (text: string) => offersPartnership(text) ? "partnerpool" : visitorTopic(text);
 
 export async function POST(request: Request) {
+  if(!request.headers.get('accept')?.includes('application/x-ndjson'))return handleChat(request);
+  const encoder=new TextEncoder();let cancelled=false;
+  const stream=new ReadableStream({
+    async start(controller){
+      const emit=(event:unknown)=>{if(!cancelled)controller.enqueue(encoder.encode(JSON.stringify(event)+'\n'));};
+      try{
+        const response=await handleChat(request,text=>emit({type:'text',text}));
+        emit({type:'done',status:response.status,data:await response.json(),mode:response.headers.get('X-Compass-Answer-Mode')});
+      }catch{emit({type:'error',message:'Die Antwort konnte nicht geladen werden. Bitte versuche es erneut.'});}
+      finally{if(!cancelled)controller.close();}
+    },cancel(){cancelled=true;}
+  });
+  return new Response(stream,{headers:{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'private, no-store','X-Accel-Buffering':'no'}});
+}
+
+async function handleChat(request: Request,onText?:(text:string)=>void) {
   let parsed;
   try {
     parsed = parseChatRequest(await readBody(request, 32000));
@@ -46,7 +62,7 @@ export async function POST(request: Request) {
   if (retry) return NextResponse.json({error:request.headers.get("accept-language")?.startsWith("en") ? "Too many requests. Please try again later." : "Zu viele Anfragen. Bitte versuche es später erneut."},{status:429,headers:{"Retry-After":String(retry)}});
   // AI mode owns conversation BEFORE the deterministic fallback handlers.
   // Preserve the actual visitor wording/history, including language requests.
-  const ai = await answerWithAssistant({...originalInput, preferredLanguage}, en ? "en" : "de");
+  const ai = await answerWithAssistant({...originalInput, preferredLanguage}, en ? "en" : "de",onText,request.signal);
   if (ai.reply) return NextResponse.json({...ai.reply,
     ...((introduction?.name ?? recentVisitorName(originalInput.history) ?? originalInput.visitorName)
       ? {visitorName:introduction?.name ?? recentVisitorName(originalInput.history) ?? originalInput.visitorName} : {})

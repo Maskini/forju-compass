@@ -3,13 +3,44 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {assistantRequest,evidencePack,parseAssistantAnswer,MODEL,MAX_INPUT_BYTES} from '../lib/assistant.ts';
+import {assistantRequest,assistantFormat,evidencePack,parseAssistantAnswer,validatedPartialAnswer,MODEL,MAX_INPUT_BYTES} from '../lib/assistant.ts';
 import {openAssistantBudget,reservationMicros,usageMicros} from '../lib/server/assistant-budget.mjs';
 import {assistantHarness} from './helpers/assistant-harness.mjs';
 
 const catalog=JSON.parse(readFileSync(new URL('../knowledge/catalog.json',import.meta.url)));
 const pack=evidencePack(catalog,'en');const equipment=pack.find(s=>s.id==='ressourcen');
 const grounded={language:'en',topic:'ressourcen',paragraphs:[{text:'You can request equipment through ForJu. Availability and price still need confirmation.',kind:'fact',evidence:[{id:'ressourcen',passage:0}]}],readMore:[{id:'ressourcen',link:'page'},{id:'ressourcen',link:'request'}]};
+
+// Captured from the existing provider on 27 Nov using a synthetic visitor
+// question. The old validator rejected this supported answer for having five
+// references even though its JSON schema imposed no reference-count limit.
+const projectOverview=JSON.parse(readFileSync(new URL('./fixtures/project-overview-provider.json',import.meta.url)));
+test('a real instruction to check delivery is not a fabricated delivery receipt',()=>{
+ const response=JSON.parse(readFileSync(new URL('./fixtures/submission-check-provider.json',import.meta.url)));
+ assert.ok(parseAssistantAnswer(JSON.stringify(response),pack));
+ for(const receipt of ['It was submitted.','Your project has been sent.','I have sent it.']){
+  const forged=structuredClone(response);forged.paragraphs[0].text+=' '+receipt;
+  assert.equal(parseAssistantAnswer(JSON.stringify(forged),pack),null);
+ }
+});
+test('the real five-reference project answer validates and streams without losing its sources',()=>{
+ const sources=evidencePack(catalog,'de');const raw=JSON.stringify(projectOverview);
+ const reply=parseAssistantAnswer(raw,sources);
+ assert.ok(reply);assert.equal(reply.answer,projectOverview.paragraphs.map(p=>p.text).join('\n\n'));
+ assert.equal(reply.sources[0].url,'https://forju.at/de/projects');
+ const firstParagraph=raw.slice(0,raw.indexOf(',{"text":',raw.indexOf('"paragraphs"')));
+ assert.equal(validatedPartialAnswer(firstParagraph,sources,'de'),projectOverview.paragraphs[0].text);
+ for(const invalid of [{id:'not-approved',passage:0},{id:'projekte',passage:999}]){
+  const changed=structuredClone(projectOverview);changed.paragraphs[0].evidence[4]=invalid;
+  assert.equal(parseAssistantAnswer(JSON.stringify(changed),sources),null);
+ }
+ const limit=assistantFormat.schema.properties.paragraphs.items.properties.evidence.maxItems;
+ assert.ok(limit>=projectOverview.paragraphs[0].evidence.length);
+ const oversized=structuredClone(projectOverview);oversized.paragraphs[0].evidence=Array.from({length:limit+1},()=>({id:'projekte',passage:0}));
+ assert.equal(parseAssistantAnswer(JSON.stringify(oversized),sources),null);
+ assert.equal(assistantFormat.schema.properties.paragraphs.maxItems,6);
+ assert.equal(assistantFormat.schema.properties.readMore.maxItems,3);
+});
 
 test('only public records enter the bounded model context; internal sources are excluded',()=>{
  const bad={...catalog[0],id:'internal',page:4,sourceUrl:'https://forju.at/de/internal'};
@@ -63,7 +94,7 @@ test('an offer without a separate request URL resolves to its verified contact p
  assert.equal(parseAssistantAnswer(JSON.stringify(value),sources)?.sources[0].url,'https://forju.at/de/projects/schulworkshops');
 });
 test('internal evidence annotations cannot leak into visible prose',()=>{
- for(const marker of ['[fact]','[conversation]','[guidance]','[unknown]','\uE200intern\uE201','[interne Evidenz]','[Evidence: know-how passage 0; ressourcen passage 0]','[Source: ressourcen]','[Evidenz: ressourcen, Absatz 0]']){
+ for(const marker of ['[citation]','[Citation: ressourcen]','[fact]','[conversation]','[guidance]','[unknown]','\uE200intern\uE201','[interne Evidenz]','[Evidence: know-how passage 0; ressourcen passage 0]','[Source: ressourcen]','[Evidenz: ressourcen, Absatz 0]']){
   const value=structuredClone(grounded);value.paragraphs[0].text+=' '+marker;
   assert.equal(parseAssistantAnswer(JSON.stringify(value),pack)?.answer,grounded.paragraphs[0].text);
  }

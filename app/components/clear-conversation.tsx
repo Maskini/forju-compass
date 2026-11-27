@@ -9,7 +9,17 @@ export function ClearConversation({language, ready, onClear, widget=false, showL
   const en=language==="en", id=useId();
   const dialog=useRef<HTMLDialogElement>(null), trigger=useRef<HTMLButtonElement>(null), cancel=useRef<HTMLButtonElement>(null);
   const [notice,setNotice]=useState("");
+  const restorePending=useRef(false);
   const label=en?"Clear conversation":"Gespräch löschen";
+  function restoreFocus(){
+    if(!restorePending.current || trigger.current?.disabled)return;
+    restorePending.current=false;
+    const active=document.activeElement;
+    if(!active || active===document.body || dialog.current?.contains(active))trigger.current?.focus({preventScroll:true});
+  }
+  // Clearing briefly disables the trigger while browser memory is reset.
+  // Firefox cannot focus that disabled button in the native close event.
+  useEffect(()=>{if(ready)restoreFocus()},[ready]);
   useEffect(()=>{
     if(!widget || window.parent===window)return;
     function returnFocus(event:MessageEvent){
@@ -34,7 +44,7 @@ export function ClearConversation({language, ready, onClear, widget=false, showL
     {!widget&&<button ref={trigger} type="button" className="clear-chat-trigger" disabled={!ready} aria-label={label} title={label} aria-haspopup="dialog" onClick={open}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg>{showLabel&&<span>{label}</span>}
     </button>}
-    <dialog ref={dialog} className="clear-chat-dialog" aria-labelledby={id+"-title"} aria-describedby={id+"-description"} onClose={()=>{signal(false);trigger.current?.focus({preventScroll:true});}} onCancel={e=>{e.preventDefault();close();}} onKeyDown={e=>{
+    <dialog ref={dialog} className="clear-chat-dialog" aria-labelledby={id+"-title"} aria-describedby={id+"-description"} onClose={()=>{signal(false);restorePending.current=true;restoreFocus();}} onCancel={e=>{e.preventDefault();close();}} onKeyDown={e=>{
       if(e.key==="Escape")e.stopPropagation();
       if(e.key==="Tab"){
         const buttons=e.currentTarget.querySelectorAll<HTMLButtonElement>("button");

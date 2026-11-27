@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "tools/visitor-checks/report*/**",
     "tools/visitor-checks/results*/**",
+    "tools/visitor-checks/memory-results/**",
+    "tools/visitor-checks/memory-report/**",
   ]),
 ]);
 

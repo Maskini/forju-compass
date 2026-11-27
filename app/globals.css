@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-.limited-answer { color: #6b5959; font-size: .875rem; line-height: 1.45; margin: .65rem 0; }
-
 :root {
   --paper: #fffdfb;
   --ink: #171318;
@@ -123,8 +121,8 @@ svg { width: 1em; height: 1em; display: block; }
   box-shadow: 0 10px 28px rgba(67,46,33,.14), inset 0 1px rgba(255,255,255,.8);
 }
 .search__icon { display: grid; place-items: center; color: #111; font-size: 34px; }
-.search input { min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 10px; font-size: 19px; color: #383236; }
-.search input::placeholder { color: #7d777b; opacity: 1; }
+.search textarea { resize: none; height: 28px; font-family: inherit; line-height: 28px; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 10px; font-size: 19px; color: #383236; }
+.search textarea::placeholder { color: #7d777b; opacity: 1; }
 .search__ai { height: 52px; display: flex; align-items: center; gap: 9px; padding: 0 27px; border-left: 1px solid #ded5cf; color: #a21f5d; font-size: 15px; font-weight: 750; white-space: nowrap; }
 .search__ai svg { font-size: 21px; }
 .search__send { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #f4d4e3, #edb0ce); color: #9f1f5d; box-shadow: 0 5px 14px rgba(164,40,97,.16); }
@@ -223,7 +221,7 @@ svg { width: 1em; height: 1em; display: block; }
   .hero__subtitle { font-size: 16px; }
   .search { height: 70px; margin-top: 24px; grid-template-columns: 50px 1fr 54px; }
   .search__send { width: 50px; height: 50px; }
-  .search input { font-size: 16px; }
+  .search textarea { font-size: 16px; }
   .results-section { padding-inline: 14px; }
   .results { width: 100%; }
   .answer-copy { max-width: 100%; }
@@ -326,7 +324,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--pink); outline-
   .hero__heading-wrap h1 { font-size: 34px; letter-spacing: -1.2px; line-height: 1.15; }
   .hero__subtitle { font-size: 15px; line-height: 1.55; padding-inline: 12px; }
   .search { height: 66px; margin-top: 23px; grid-template-columns: 33px 1fr 45px; padding: 4px; border-width: 3px; }
-  .search input { font-size: 14px; padding-inline: 5px; }
+  .search textarea { font-size: 14px; padding-inline: 5px; }
   .search__icon { font-size: 23px; }
   .search__send { width: 43px; height: 43px; }
   .quick-actions { margin-top: 14px; gap: 8px; scrollbar-width: thin; }
@@ -552,7 +550,7 @@ h1, h2, h3, .nav-links, .donate-button, .search__ai, .answer-cta, .card-link, .l
 .hero__underline { height: 18px; bottom: -1px; border-radius: 0; transform: none; background: #e8c3bf; opacity: .65; }
 .hero__subtitle { color: var(--muted); font-size: 18px; line-height: 28px; }
 .search { box-shadow: var(--relief), 0 6px 12px #2d1e1e14; }
-.search input { font-size: 18px; letter-spacing: .2px; }
+.search textarea { font-size: 18px; letter-spacing: .2px; }
 .search__ai { font-weight: 700; color: var(--pink-ink); }
 .quick-action { font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: -.025em; box-shadow: var(--relief), 0 2px 2px #2d1e1e14; border-color: transparent; }
 .results { max-width: 1152px; }
@@ -592,7 +590,7 @@ h1, h2, h3, .nav-links, .donate-button, .search__ai, .answer-cta, .card-link, .l
   .nav-card { gap: 12px; }
   .hero__heading-wrap h1 { font-size: 34px; }
   .hero__subtitle { font-size: 15px; line-height: 24px; }
-  .search input { font-size: 14px; }
+  .search textarea { font-size: 14px; }
   .results h2 { font-size: 19px; }
   .quick-action { font-size: 12px; }
 }

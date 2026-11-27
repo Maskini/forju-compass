@@ -2,6 +2,8 @@
 
 For the production release gate, run `npm run test:release`. See the [release decision and evidence](docs/release-audit.md) and [offline suite instructions](tools/release/README.md). The later [recovery and mail-diagnostics pass](docs/recovery-release.md) records its separate checks and limits.
 
+For browser-profile isolation, exact 30-minute expiry and streamed UI checks, run `npm run test:memory`. See [the memory verification report](docs/chat-memory-verification.md).
+
 Bilingual visitor assistant for ForJu. The standalone page and the embeddable
 chat use the same server route and reviewed public knowledge catalog.
 

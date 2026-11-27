@@ -24,7 +24,7 @@ memory when minimized or expanded, and stays within the viewport after resizing.
 Leaving the page (including switching to another tab) closes the chat and resets
 its position and size. On return, the launcher stays collapsed; reopening starts
 beside it. A tab switch preserves the exchange, unsent text and project/report
-fields in the existing iframe. The conversation and project entries can recover after a reload in the same tab for 30 minutes after their last edit; report fields still remain in memory only. Browser storage restrictions can prevent recovery.
+fields in the existing iframe. The conversation can recover in the same browser profile for 30 minutes after the last submitted message; same-site tabs share it. Project fields remain in their separate, temporary tab record; report fields remain in memory only. Browser storage restrictions can prevent recovery.
 Project forms keep their centered dialog layout; closing them restores the chat
 position. Nothing about the position is stored or sent to the server.
 Phones use a full-screen chat. Reopening the launcher resumes the exchange. The conversation can recover in the same tab after a host reload; the widget still starts closed in its default position. The same panel is also available on its own at
@@ -78,7 +78,7 @@ unlisted origin is denied framing. The standalone page should still open.
 ## Project inquiries
 
 “Projekt vorstellen” / “Tell us about your project” uses the visitor’s words
-from this chat. Guided answers and edits also use bounded, versioned sessionStorage for same-tab reload recovery. Records expire 30 minutes after their last edit, are purged on access and periodically while the page is active, and are removed by the trash action. Browser restrictions fall back to memory. On Review, visitors can expand the final text, select it and use the
+from this chat. The action appears once beneath the latest completed reply only for a submitted project-browsing or research-idea question, including the two relevant starters. It is absent on welcome and after unrelated questions or funding requests. Project fields use bounded, versioned sessionStorage for same-tab reload recovery. Unsent fields are bound to the active conversation and cannot rejoin a reset or expired chat; accepted submission receipts are preserved. Project records retain their existing 30-minute edit-based lifetime. Browser restrictions fall back to memory. On Review, visitors can expand the final text, select it and use the
 device’s Copy command. Send requests delivery using the configured project sender.
 If the sender is unavailable, Compass keeps the draft in the current tab.
 
@@ -105,6 +105,12 @@ Compass retains an explicitly supplied name and requested answer language in the
 current chat component, alongside the current topic. These small values accompany
 requests to the existing Compass server; they are not authentication or verified
 identity. Chat history remains bounded to the last four exchanges per request.
-The trash/clear action removes these values and the current surface’s recovery records. Up to 30 exchanges, unsent text and these preferences can recover from sessionStorage in the same tab for 30 minutes after the last change. They are not written to cookies, localStorage, the host page or a server conversation database. Separate browser sessions have separate storage. Browser “restore tabs” features can preserve sessionStorage, so expiry and explicit clearing remain important. The project and conversation records expire separately; reopening alone does not renew them.
+The chat uses one versioned localStorage record (`forju-compass:chat:v2`) per browser profile/site. Same-profile tabs share the conversation, including the standalone and widget panels when their browser storage partition is the same. Different profiles, private contexts and devices have independent records even on the same IP. People sharing an anonymous profile share its chat. There is no account system.
+
+Up to 30 exchanges, an unsent composer value, name/language preferences and the current pending question can recover with storage intact, including after a normal browser restart. Only a submitted message or selected starter sets `lastSubmittedAt`. At exactly 30 minutes it can resume; after 30 minutes it expires. Reads, refresh, typing, scrolling and provider chunks never extend it. Restore, submit, visibility/pageshow and an active expiry timer all check that same timestamp. The trash action clears the profile’s active chat and invalidates pending responses across tabs. Request/session identity checks reject late results after reset or expiry. Legacy chat records lack a reliable submission time and are discarded.
+
+The browser sends at most four recent exchanges from this validated record to `/api/chat`. The server is stateless for conversations: no session lookup, visitor-keyed response cache or stored transcript. OpenAI receives `store:false`, with no `conversation` or `previous_response_id`. Local-only mode receives the same bounded context but makes no provider call. Shared budget/quota state contains no transcript. Storage blocked by the browser falls back to memory for that mounted panel; cross-tab/restart recovery then cannot be promised. Third-party storage partitioning can separate an embed on one host site from a standalone tab or another host site. No recovery data is posted to the host window or written to cookies.
+
+Clients requesting `application/x-ndjson` receive validated complete paragraphs while OpenAI is still generating, followed by the final validated reply and sources. JSON-only callers keep the original response format. Local catalog answers are immediate complete results, not artificial token streams. Streaming tests use a local recording adapter; they do not certify real-provider latency. See [memory verification](chat-memory-verification.md).
 In local-only mode there are no inference-provider calls. Hosting still receives
 the normal HTTP requests; its infrastructure logging is separate from app memory.

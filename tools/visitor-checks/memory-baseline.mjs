@@ -1,0 +1,23 @@
+import {chromium} from '@playwright/test';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+const base='http://127.0.0.1:4199',now=Date.UTC(2026,10,26,12);
+const browser=await chromium.launch({channel:'chrome'});
+const a=await browser.newContext(),b=await browser.newContext();
+for(const ctx of [a,b])await ctx.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+const page=await a.newPage(),other=await b.newPage();
+await page.clock.install({time:now});await page.goto(base+'/embed?lang=de');await other.goto(base+'/embed?lang=de');
+const marker='SYN-'+randomUUID().replaceAll('-','');
+async function ask(p,q){await p.getByRole('textbox',{name:'Deine Frage',exact:true}).fill(q);const r=p.waitForResponse(r=>r.url().endsWith('/api/chat'));await p.getByRole('textbox',{name:'Deine Frage',exact:true}).press('Enter');await r;await p.locator('.response p').last().waitFor();}
+const results={};
+results.projectOnWelcome=await page.locator('.draft-launch').isVisible();
+await ask(page,'Mein Test-Kennwort lautet '+marker+'.');await ask(other,'Welches Test-Kennwort habe ich dir genannt?');
+const bodies=readFileSync(process.env.COMPASS_MEMORY_TEST_DIR+'/boundary.jsonl','utf8').trim().split('\n').map(JSON.parse);
+results.separateVisitorLeak=JSON.stringify(bodies.at(-1).body).includes(marker);
+const tab=await a.newPage();await tab.goto(base+'/embed?lang=de');results.sameProfileTabRestored=(await tab.locator('[role=log]').innerText()).includes(marker);
+await page.clock.setFixedTime(now+25*60000);await page.getByRole('textbox',{name:'Deine Frage',exact:true}).fill('Noch nicht gesendet');
+await page.clock.setFixedTime(now+31*60000);await page.reload();results.typingExtendedExpiry=(await page.locator('[role=log]').innerText()).includes(marker);
+await page.clock.setFixedTime(now+90*60000);await page.clock.runFor(60001);results.idleTranscriptRemains=(await page.locator('[role=log]').innerText()).includes(marker);
+results.sendInputTag=await page.getByRole('textbox',{name:'Deine Frage',exact:true}).evaluate(e=>e.tagName);
+console.log(JSON.stringify(results,null,2));writeFileSync('work/memory-pass/baseline-browser.json',JSON.stringify(results,null,2));
+await browser.close();

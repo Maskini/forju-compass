@@ -131,14 +131,16 @@ References checked 9 November 2026:
 - https://resend.com/docs/api-reference/emails/retrieve-email
 - https://resend.com/docs/dashboard/api-keys/introduction
 
-## Temporary tab recovery
+## Temporary conversation recovery
 
-Conversation and project data can survive a refresh using bounded sessionStorage,
-with a 30-minute recovery window after the last change. No account, shared server
-conversation store or new data destination is involved. Trash clears the current
-chat surface and its project record. Browser restrictions fall back to memory;
-recovery is not guaranteed when storage is blocked or a browser discards the tab.
-The widget still returns closed, at the launcher, after navigation. Reports retain
-the existing in-memory retry behavior and are **not** recovered after a reload.
-The host site's privacy notice must describe temporary browser storage before
-public installation. See [embed.md](embed.md) for details.
+Chat recovery uses bounded localStorage for one anonymous browser profile/site.
+It lasts through refresh and normal browser restart until more than 30 minutes
+have passed since the last submitted message. Same-profile tabs share the chat;
+private contexts and separate profiles do not. Typing, reading and streamed replies
+never renew the timestamp. Reset/expiry invalidate pending replies across tabs.
+There is no server conversation database or provider thread to retrieve.
+Project details keep their separate temporary tab record, bound to the active
+chat when unsent. Accepted forms are left intact. Reports remain in memory only.
+Browser storage restrictions may prevent cross-tab/restart recovery. The widget
+still returns closed beside the launcher after navigation.
+See [embed.md](embed.md) and [repeatable memory checks](chat-memory-verification.md).
