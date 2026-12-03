@@ -1,3 +1,4 @@
+
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -35,6 +36,11 @@ export function synchronize(catalog,pages,previous={},reviewed={},now=new Date()
    // First observation establishes a baseline for already curated records; it
    // does not pretend a re-extraction is a factual change. New offers are imported.
    // Never turn privacy/legal/form pages into newly discovered service offers.
+      // Keep hand-curated answers intact until a changed public source is reviewed.
+      if(changed&&group.length&&group.some(record=>!record.automaticWebsite)){
+           blocked.push({url,reason:'source changed; curated catalog entries require human review'});
+           continue;
+      }
    if(changed&&(group.length||/^https:\/\/forju\.at\/de\/(projects|services)\/[a-z0-9-]+$/.test(url))){
     const records=group.length?group:[{id:'website-'+url.split('/').slice(4).join('-'),active:true,page:0,kind:'public-website',sourceUrl:url}];
     for(const record of records){
