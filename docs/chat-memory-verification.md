@@ -78,7 +78,7 @@ Older visitor tests were updated where their assumptions contradicted this reque
 Prerequisites: Node 24, repository dependencies, local Chrome, and the existing visitor-check dependencies (`npm ci --prefix tools/visitor-checks` if not installed). Leave local ports 4199 and 4196 free.
 
 ```sh
-cd /Users/mohammedmaskini/Documents/forju-compass
+cd ~/forju-compass
 npm run test:memory
 npm run test:visitors
 ```
