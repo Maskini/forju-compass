@@ -25,8 +25,10 @@ test('discovery uses links on successful approved pages and only canonical publi
  const links=['https://forju.at/de/projects/new-offer','https://forju.at/en/services/new-service','https://evil.example/de/projects/x','https://forju.at/de/projects/x?token=secret','https://forju.at/admin','http://forju.at/de/projects/x'];
  assert.deepEqual(discover([{status:'ok',links:links.map(url=>({url}))}]),links.slice(0,2));
 });
-test('first observation baselines existing curation; a later changed source overrides it',()=>{
+test('first observation baselines existing curation; changed sources wait for human review',()=>{
  const fresh=synchronize([],pair(old),{},{});const curated={...fresh.catalog[0],content:'Existing verified summary',automaticWebsite:undefined};curated.sourceSha256=catalogHash(curated);
  const baseline=synchronize([curated],pair(old),{},{});assert.equal(baseline.updates.length,0);assert.equal(baseline.catalog[0].content,curated.content);
- assert.equal(synchronize(baseline.catalog,pair(old+' Newly published details.'),baseline.state,{}).updates.length,1);
+ const changed=synchronize(baseline.catalog,pair(old+' Newly published details.'),baseline.state,{});
+ assert.equal(changed.updates.length,0);assert.equal(changed.blocked[0].reason,'source changed; curated catalog entries require human review');
+ assert.equal(changed.catalog[0].content,curated.content);assert.deepEqual(changed.state,baseline.state);
 });
