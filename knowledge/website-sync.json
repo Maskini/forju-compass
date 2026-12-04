@@ -48,12 +48,12 @@
     "characters": 433
   },
   "https://forju.at/de/kontakt?intent=partner": {
-    "hash": "0d547ab9da9803c2b4b67ac793e670ad99a4e81169b909612382bc22a0463cba",
-    "characters": 576
+    "hash": "7d39e4d6b3d1274bb349ae258c74ad70dc5cdd4837f97e1200865637d069793f",
+    "characters": 476
   },
   "https://forju.at/en/kontakt?intent=partner": {
-    "hash": "e37d408540441aaf4788c34aedf788fb844216ed54a13f8fa336b0b6aeb2074f",
-    "characters": 462
+    "hash": "7b122db625b02d160bcf294802c767e0b1bf9a2927be6d1324a6b3064ce7213f",
+    "characters": 380
   },
   "https://forju.at/de/kontakt?intent=projekt": {
     "hash": "9c0e7b9aafcbfe729d16b5305d547fbf218c4a5d46e1a428c4ba663dc134a7f2",
@@ -64,36 +64,36 @@
     "characters": 404
   },
   "https://forju.at/de/kontakt?intent=service&thema=connections": {
-    "hash": "c561d7a8cd61523aa49df4969eeedd7acb664eaedfe4b1b9aad03da22cd47296",
-    "characters": 515
+    "hash": "46c55678f98274ef57caefa48ffa6fbb63e254f5601f5f93f50bcebe5bc0bccb",
+    "characters": 415
   },
   "https://forju.at/en/kontakt?intent=service&thema=connections": {
-    "hash": "d033e6c80ef1e3404c71197b44ec54873686efe0fbed9e181a7201f121893c04",
-    "characters": 444
+    "hash": "8ed8d98e37e6be734d23f5620732ebc1cea0bf48a54e135397cec0f4dfef4081",
+    "characters": 362
   },
   "https://forju.at/de/kontakt?intent=service&thema=finanziell": {
-    "hash": "29e9e7d0ddfcab6860ea6ef1155d9985f54b9d96c5667233f299b07e1fbe9a80",
-    "characters": 506
+    "hash": "4f650104c7a5e40ff0fa7181e718784666d769cd7f0cada51b077878f00d4302",
+    "characters": 406
   },
   "https://forju.at/en/kontakt?intent=service&thema=finanziell": {
-    "hash": "450d38f6c894c3ffdb652a4ea1ea45b6beb62d8e2e620d1b90f71bcb9e256fe4",
-    "characters": 425
+    "hash": "76f61f38f555cec032ac03e04ed33c1ec042b9934469d2c548b9aad0b364f6cc",
+    "characters": 343
   },
   "https://forju.at/de/kontakt?intent=service&thema=know-how": {
-    "hash": "bdad6887ce068de7395dafaaf6a3fddd06325ac32b2ecc51026e8096848989ec",
-    "characters": 524
+    "hash": "dc385deb8109c8ffa8fbab72c0a88d8cb29d4206fba1b0ce4e5d02a1c9ef929c",
+    "characters": 424
   },
   "https://forju.at/en/kontakt?intent=service&thema=know-how": {
-    "hash": "5184d4be00d53a3227fdddbaa52049300c73a061e3fbd1f0978734c0f7c9c302",
-    "characters": 435
+    "hash": "60ce3dd52e2ad85167df6c949da403806b4521a8851c889a426d731d4e79cab6",
+    "characters": 353
   },
   "https://forju.at/de/kontakt?intent=service&thema=ressourcen": {
-    "hash": "be5246f55bfc2116ea2a7562f333c7b8dddc0db903f3ecac538015c603c57f95",
-    "characters": 511
+    "hash": "ca37f5ea5fbeb8a8fe1299cf5027927abcf2c699752dfacc52b9c389f0c3d965",
+    "characters": 411
   },
   "https://forju.at/en/kontakt?intent=service&thema=ressourcen": {
-    "hash": "287521bfe732f43cbd17093e1b088e6cf0db7c3aa0b2717f5d601c442b0926b8",
-    "characters": 447
+    "hash": "46f908d418bfcbde86c3f0373133dc84aed9c3c65773b1f95207792c2edb4a3a",
+    "characters": 365
   },
   "https://forju.at/de/partner": {
     "hash": "ba8fd0369ac9dae4ff21e472dbf0894978f5e2390e1bc1f98a60170d62f4ebff",
