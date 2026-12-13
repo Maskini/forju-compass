@@ -5,11 +5,11 @@ catalog. Updating it reaches both answer paths without embeddings or a cloud ind
 installation, paid API call, new account or CMS is needed for this workflow.
 Run from the repository root with Node 24.21.0.
 
-## Automatic publication (enabled 27 November 2026)
+## Daily knowledge updates
 
-The user selected **publish automatically after checks pass**. The GitHub workflow
-`public-knowledge.yml` runs daily at 05:23 UTC (06:23 CET / 07:23 CEST), or via
-Actions → Publish checked public ForJu knowledge → Run workflow.
+ForJu runs the daily check at 05:23 UTC from its own release repository.
+The workflow in this prototype is disabled. The steps below describe how
+the synchronization works when enabled.
 
 `npm run knowledge:sync` fetches the exact manifest and discovers at most 20 new
 language URLs per run, only under `/de|en/projects/` and `/de|en/services/`, linked

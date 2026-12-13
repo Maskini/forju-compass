@@ -7,8 +7,10 @@ For browser-profile isolation, exact 30-minute expiry and streamed UI checks, ru
 Bilingual visitor assistant for ForJu. The standalone page and the embeddable
 chat use the same server route and reviewed public knowledge catalog.
 
-Try the hosted [website preview](https://forju-compass.onrender.com/preview)
-or use the [five-minute visitor trial guide](docs/visitor-trial.md).
+[Open the current demo](https://forju-compass-at.onrender.com/demo) · [Install the widget](docs/embed.md) · [Visitor trial guide](docs/visitor-trial.md)
+
+ForJu maintains the live service and its daily knowledge updates separately.
+The development commands below apply to this prototype.
 
 ## Run a clean checkout
 

@@ -1,6 +1,6 @@
 # ForJu Compass visitor trial
 
-Open the [German website preview](https://forju-compass.onrender.com/preview) or the [English preview](https://forju-compass.onrender.com/preview?lang=en). Both load the released widget on a Compass-hosted preview page. Test participants can open it without an account. Allow about five minutes per person.
+Open the [German website preview](https://forju-compass-at.onrender.com/preview) or the [English preview](https://forju-compass-at.onrender.com/preview?lang=en). Both load the released widget on a Compass-hosted preview page. Test participants can open it without an account. Allow about five minutes per person.
 
 **Adam’s part.** Invite a teacher, a student and a ForJu team member. Give each person one goal below. Ask them to use their own words, read the linked ForJu page and tell you what they would do next. Use fictional details. Stop at the editable draft or official form, before sending anything.
 

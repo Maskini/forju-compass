@@ -1,8 +1,8 @@
 # Install ForJu Compass
 
-Deploy the Compass release on the existing Node service first. Verify that
-`https://forju-compass.onrender.com/compass-widget.js` returns JavaScript
-with HTTP 200. A working homepage alone does not verify the widget.
+[Open the ForJu Compass demo](https://forju-compass-at.onrender.com/demo).
+If Compass is already installed, replace the existing script.
+Use only one copy per page.
 
 Paste this once in the host’s site-wide footer HTML immediately before
 `</body>`, on both language versions. In a CMS use its footer code injection
@@ -10,7 +10,7 @@ setting. In a Next.js layout use its existing script-loading convention and
 load this URL after the body is available.
 
 ```html
-<script defer src="https://forju-compass.onrender.com/compass-widget.js"></script>
+<script defer src="https://forju-compass-at.onrender.com/compass-widget.js"></script>
 ```
 
 The launcher follows the host document’s `lang`. It starts collapsed. Set

@@ -2,9 +2,10 @@
 
 ## Release status
 
-Use the existing https://forju-compass.onrender.com service. Render tracks
-GitHub main. Follow [the installation guide](embed.md) for the website snippet.
-Before publishing, record the current successful Render deploy and Git commit.
+ForJu maintains the [current demo](https://forju-compass-at.onrender.com/demo)
+and [widget](embed.md) separately. The instructions below apply only to
+deployments of this prototype. Before publishing, record the last successful
+Render deploy and Git commit for your own service.
 
 ## Update and rollback
 

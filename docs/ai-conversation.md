@@ -187,9 +187,9 @@ Render's health path is `/api/health` in the blueprint; an existing manually
 configured service may need that setting changed in its dashboard.
 
 ```sh
-COMPASS_CHECK_URL=https://forju-compass.onrender.com node tools/assistant-checks/readiness.mjs
+COMPASS_CHECK_URL=https://forju-compass-at.onrender.com node tools/assistant-checks/readiness.mjs
 # After one authorised synthetic AI conversation:
-COMPASS_CHECK_URL=https://forju-compass.onrender.com node tools/assistant-checks/readiness.mjs --require-ai --require-mail
+COMPASS_CHECK_URL=https://forju-compass-at.onrender.com node tools/assistant-checks/readiness.mjs --require-ai --require-mail
 ```
 
 A nonzero exit requires investigation. The strict command intentionally fails
