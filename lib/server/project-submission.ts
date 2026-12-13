@@ -11,7 +11,7 @@ const projectSubject = (lang:"de"|"en") => lang==="de" ? "[ForJu Compass] Projek
 
 export function projectMailConfig(env=process.env){
   try {
-    return feedbackEmailConfig({...env,FEEDBACK_FROM_EMAIL:env.PROJECT_FROM_EMAIL?.trim() || env.FEEDBACK_FROM_EMAIL});
+    return feedbackEmailConfig(env,"project");
   } catch (error) {
     if(error instanceof FeedbackConfigurationError)return null;
     throw error;

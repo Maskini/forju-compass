@@ -18,11 +18,13 @@ services:
         value: "true"
       - key: COMPASS_EMBED_ORIGINS
         value: https://forju.at,https://www.forju.at
+      - key: REPORT_TO_EMAIL
+        sync: false
+      - key: FORJU_APPROVED_EMAIL
+        sync: false
       - key: FEEDBACK_TO_EMAIL
-        value: adam.maskini@icloud.com
+        sync: false
       - key: FEEDBACK_FROM_EMAIL
-        value: onboarding@resend.dev
-      - key: PROJECT_FROM_EMAIL
-        value: onboarding@resend.dev
+        sync: false
       - key: RESEND_API_KEY
         sync: false

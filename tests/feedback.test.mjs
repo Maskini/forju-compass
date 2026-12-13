@@ -43,7 +43,7 @@ test('API sends only validated reports, stable idempotency keys and safe success
 test('API rejects malformed, oversized, cross-site and wrong-content requests before sending', async () => {
   let calls = 0;
   const post = handler(async () => { calls++; return 'id'; });
-  for (const [req, status] of [[request('{'), 400], [request({ ...report, description: '' }), 400], [request('x'.repeat(65537)), 413], [request(report, { origin: 'https://attacker.example' }), 403], [request(report, { 'sec-fetch-site': 'cross-site' }), 403], [request(report, { 'content-type': 'text/plain' }), 415], [request(report, { 'idempotency-key': 'bad' }), 400]]) assert.equal((await post(req)).status, status);
+  for (const [req, status] of [[request({...report,to:'other@example.test'}),400], [request('{'), 400], [request({ ...report, description: '' }), 400], [request('x'.repeat(65537)), 413], [request(report, { origin: 'https://attacker.example' }), 403], [request(report, { 'sec-fetch-site': 'cross-site' }), 403], [request(report, { 'content-type': 'text/plain' }), 415], [request(report, { 'idempotency-key': 'bad' }), 400]]) assert.equal((await post(req)).status, status);
   assert.equal(calls, 0);
 });
 
@@ -79,44 +79,52 @@ test('email escapes markup, strips URL secrets and leaves nonexistent IDs out', 
 });
 
 test('configuration requires the fixed server receiver and a valid sender', () => {
-  for (const env of [{}, { RESEND_API_KEY: 'test' }, { RESEND_API_KEY: 'test', FEEDBACK_FROM_EMAIL: 'feedback@example.com', FEEDBACK_TO_EMAIL: 'wrong@example.com' }]) assert.throws(() => email.feedbackEmailConfig(env), email.FeedbackConfigurationError);
+  for (const env of [{}, { RESEND_API_KEY: 'test' }, { RESEND_API_KEY: 'test', FEEDBACK_FROM_EMAIL: 'feedback@example.com', REPORT_TO_EMAIL: 'wrong@example.com' }]) assert.throws(() => email.feedbackEmailConfig(env), email.FeedbackConfigurationError);
+});
+
+test('server recipient requires an explicit matching approval and a valid address', () => {
+  const valid = {RESEND_API_KEY:'fake', FEEDBACK_FROM_EMAIL:'forms@example.test', REPORT_TO_EMAIL:'team@example.test'};
+  for (const patch of [{}, {FORJU_APPROVED_EMAIL:'wrong@example.test'}, {REPORT_TO_EMAIL:'invalid', FORJU_APPROVED_EMAIL:'invalid'}]) {
+    assert.throws(() => email.feedbackEmailConfig({...valid,...patch}), email.FeedbackConfigurationError);
+  }
+  assert.equal(email.feedbackEmailConfig({...valid, FORJU_APPROVED_EMAIL:valid.REPORT_TO_EMAIL}).to, valid.REPORT_TO_EMAIL);
 });
 
 test('production feedback uses a domain sender and ForJu receiver independently of account login', () => {
-  const env = {NODE_ENV:'production',RESEND_API_KEY:'fake',FEEDBACK_FROM_EMAIL:'compass@example.org',FEEDBACK_TO_EMAIL:'adam.maskini@forju.at'};
-  assert.deepEqual(email.feedbackEmailConfig(env),{key:'fake',from:'compass@example.org',to:'adam.maskini@forju.at'});
-  for (const patch of [{FEEDBACK_TO_EMAIL:'other@example.org'},{FEEDBACK_FROM_EMAIL:'onboarding@resend.dev'},{FEEDBACK_FROM_EMAIL:'other@resend.dev'}]) assert.throws(()=>email.feedbackEmailConfig({...env,...patch}),email.FeedbackConfigurationError);
+  const env = {NODE_ENV:'production',FORJU_APPROVED_EMAIL:'team@example.test',RESEND_API_KEY:'fake',FEEDBACK_FROM_EMAIL:'compass@example.org',REPORT_TO_EMAIL:'team@example.test'};
+  assert.deepEqual(email.feedbackEmailConfig(env),{key:'fake',from:'compass@example.org',to:'team@example.test'});
+  for (const patch of [{REPORT_TO_EMAIL:'other@example.org'},{FEEDBACK_FROM_EMAIL:'onboarding@resend.dev'},{FEEDBACK_FROM_EMAIL:'other@resend.dev'}]) assert.throws(()=>email.feedbackEmailConfig({...env,...patch}),email.FeedbackConfigurationError);
 });
 
 test('SDK receives server sender/receiver, optional Reply-To and idempotency; rejection is surfaced', async () => {
-  const names = ['RESEND_API_KEY', 'FEEDBACK_FROM_EMAIL', 'FEEDBACK_TO_EMAIL'];
+  const names = ['RESEND_API_KEY', 'FEEDBACK_FROM_EMAIL', 'REPORT_TO_EMAIL', 'FEEDBACK_TO_EMAIL', 'FORJU_APPROVED_EMAIL'];
   const original = Object.fromEntries(names.map(name => [name, process.env[name]]));
-  Object.assign(process.env, { RESEND_API_KEY: 'test-key', FEEDBACK_FROM_EMAIL: 'feedback@example.com', FEEDBACK_TO_EMAIL: 'adam.maskini@forju.at' });
+  Object.assign(process.env, { FEEDBACK_TO_EMAIL: 'projects@example.test', FORJU_APPROVED_EMAIL: 'team@example.test', RESEND_API_KEY: 'test-key', FEEDBACK_FROM_EMAIL: 'feedback@example.com', REPORT_TO_EMAIL: 'team@example.test' });
   const calls = []; let failure = false;
   class Resend { emails = { send: async (...args) => { calls.push(args); return failure ? { error: { message: 'secret' } } : { data: { id: 'id' } }; } }; }
   const emailModule = load('../lib/server/feedback-email.ts', { resend: { Resend }, '../feedback-validation': validation, './mail-diagnostics': diagnostics });
   try {
     assert.equal(await emailModule.sendFeedbackEmail({ ...report, email: 'reply@example.com' }, 'stable'), 'id');
-    assert.equal(calls[0][0].from, 'feedback@example.com'); assert.deepEqual(calls[0][0].to, ['adam.maskini@forju.at']);
+    assert.equal(calls[0][0].from, 'feedback@example.com'); assert.deepEqual(calls[0][0].to, ['team@example.test']);
     assert.equal(calls[0][0].replyTo, 'reply@example.com'); assert.equal(calls[0][1].idempotencyKey, 'stable');
     await emailModule.sendFeedbackEmail(report, 'next'); assert.equal('replyTo' in calls[1][0], false);
     failure = true; await assert.rejects(emailModule.sendFeedbackEmail(report, 'failed'), emailModule.FeedbackDeliveryError);
   } finally { for (const name of names) if (original[name] === undefined) delete process.env[name]; else process.env[name] = original[name]; }
 });
 
-test('both environments can use the explicitly selected iCloud account inbox', () => {
+test('both environments can use the explicitly selected provider account inbox', () => {
   for (const NODE_ENV of ['development','production']) {
-    const env = { NODE_ENV, RESEND_API_KEY:'test-key', FEEDBACK_FROM_EMAIL:'onboarding@resend.dev', FEEDBACK_TO_EMAIL:'adam.maskini@icloud.com' };
-    assert.equal(email.feedbackEmailConfig(env).to,'adam.maskini@icloud.com');
-    assert.equal(email.feedbackEmailConfig({...env,FEEDBACK_FROM_EMAIL:'team@example.org'}).to,'adam.maskini@icloud.com');
-    for (const patch of [{FEEDBACK_TO_EMAIL:'adam.maskini@forju.at'},{FEEDBACK_TO_EMAIL:'other@example.org'},{FEEDBACK_TO_EMAIL:''},{FEEDBACK_FROM_EMAIL:'other@resend.dev'}]) assert.throws(()=>email.feedbackEmailConfig({...env,...patch}),email.FeedbackConfigurationError);
+    const env = { NODE_ENV, RESEND_ACCOUNT_EMAIL:'owner@example.test', FORJU_APPROVED_EMAIL:'owner@example.test', RESEND_API_KEY:'test-key', FEEDBACK_FROM_EMAIL:'onboarding@resend.dev', REPORT_TO_EMAIL:'owner@example.test' };
+    assert.equal(email.feedbackEmailConfig(env).to,'owner@example.test');
+    assert.equal(email.feedbackEmailConfig({...env,FEEDBACK_FROM_EMAIL:'team@example.org'}).to,'owner@example.test');
+    for (const patch of [{RESEND_ACCOUNT_EMAIL:undefined},{RESEND_ACCOUNT_EMAIL:'other@example.test'},{FORJU_APPROVED_EMAIL:'other@example.test'},{REPORT_TO_EMAIL:'team@example.test'},{REPORT_TO_EMAIL:'other@example.org'},{REPORT_TO_EMAIL:''},{FEEDBACK_FROM_EMAIL:'other@resend.dev'}]) assert.throws(()=>email.feedbackEmailConfig({...env,...patch}),email.FeedbackConfigurationError);
   }
 });
 
 test('obsolete flags cannot override the configured recipient or enable a sandbox ForJu send', () => {
-  const env = { NODE_ENV:'production', FEEDBACK_DEMO_MODE:'true', FEEDBACK_LOCAL_TEST:'true', RESEND_API_KEY:'test-key', FEEDBACK_FROM_EMAIL:'onboarding@resend.dev', FEEDBACK_TO_EMAIL:'adam.maskini@forju.at' };
+  const env = { NODE_ENV:'production', FORJU_APPROVED_EMAIL:'team@example.test',FEEDBACK_DEMO_MODE:'true', FEEDBACK_LOCAL_TEST:'true', RESEND_API_KEY:'test-key', FEEDBACK_FROM_EMAIL:'onboarding@resend.dev', REPORT_TO_EMAIL:'team@example.test' };
   assert.throws(()=>email.feedbackEmailConfig(env),email.FeedbackConfigurationError);
-  assert.throws(()=>email.feedbackEmailConfig({...env,FEEDBACK_TO_EMAIL:undefined}),email.FeedbackConfigurationError);
+  assert.throws(()=>email.feedbackEmailConfig({...env,REPORT_TO_EMAIL:undefined}),email.FeedbackConfigurationError);
 });
 
 test('embedded reports allow one selected exchange on the public origin',async()=>{

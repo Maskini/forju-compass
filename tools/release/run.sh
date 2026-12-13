@@ -27,7 +27,7 @@ docker run -d --name "$box" --network none --shm-size=1g -v "$out:/out" \
   -e COMPASS_LOCAL_ONLY=true -e COMPASS_EMBED_ORIGINS=https://forju.at,https://www.forju.at,https://127.0.0.1:4201 \
   -e COMPASS_QUOTA_DB=/tmp/compass-check-release/quota.sqlite -e COMPASS_CLIENT_IP_HEADER=x-audit-client \
   -e RESEND_API_KEY=re_local_fixture -e RESEND_BASE_URL=http://127.0.0.1:4204 \
-  -e FEEDBACK_IP_HEADER=x-audit-feedback-ip -e FEEDBACK_FROM_EMAIL=compass@example.test -e FEEDBACK_TO_EMAIL=adam.maskini@forju.at \
+  -e FEEDBACK_IP_HEADER=x-audit-feedback-ip -e FEEDBACK_FROM_EMAIL=compass@example.test -e REPORT_TO_EMAIL=team@example.test -e FORJU_APPROVED_EMAIL=team@example.test -e FEEDBACK_TO_EMAIL=team@example.test \
   -e PROJECT_FROM_EMAIL=compass@example.test -e RENDER_EXTERNAL_URL=https://127.0.0.1:4203 \
   -e COMPASS_TEST_QUOTA=/tmp/compass-check-release/quota.sqlite forju-release-tools:local sleep infinity >/dev/null
 # Only app source, approved assets and test programs enter the isolated machine.
@@ -85,7 +85,7 @@ fi
 stage quality quality
 if [ "$phase" != baseline ]; then
   stage project-inbox inside node tools/release/project-mail.mjs
-  stage configured-mail inside node tools/release/mail-delivery.mjs --icloud /out/configured-mail.json
+  stage configured-mail inside node tools/release/mail-delivery.mjs --sandbox /out/configured-mail.json
   stage security inside node tools/release/security.mjs
   if [ "$phase" = trial ]; then
     stage browser inside sh -c 'cd tools/visitor-checks && node node_modules/@playwright/test/cli.js test -c release.config.mjs release.spec.mjs'

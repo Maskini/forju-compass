@@ -159,7 +159,7 @@ for(const widget of [false,true]){
     expect(inbox.messages).toHaveLength(1);expect(inbox.attempts).toHaveLength(2);
     expect(new Set(inbox.attempts).size).toBe(1);
     expect(inbox.messages[0].mail.text).toContain(expected);
-    expect(inbox.messages[0].mail.to).toEqual(['adam.maskini@forju.at']);
+    expect(inbox.messages[0].mail.to).toEqual(['team@example.test']);
     await info.attach('project-local-mail-receipt.json',{body:JSON.stringify({scope:'simulated local inbox',count:1,attempts:2,exactText:expected}),contentType:'application/json'});
     await info.attach('project-sent.png',{body:await page.screenshot(),contentType:'image/png'});
     const other=await browser.newContext({ignoreHTTPSErrors:true,serviceWorkers:'block'});
@@ -216,7 +216,7 @@ for(const widget of [false,true]){
     const mail=inbox.messages[0].mail;
     expect(mail.reply_to ?? mail.replyTo).toBeUndefined();
     expect(posts[0]).not.toHaveProperty('history');
-    expect(mail.to).toEqual(['adam.maskini@forju.at']);expect(mail.text).toContain(text);expect(mail.text).not.toContain('XJ873');
+    expect(mail.to).toEqual(['team@example.test']);expect(mail.text).toContain(text);expect(mail.text).not.toContain('XJ873');
     if(widget){expect(mail.text).toContain(question);expect(mail.text).toContain(answer)}else expect(mail.text).not.toContain(question);
     await info.attach('local-mail-receipt.json',{body:JSON.stringify({id:inbox.messages[0].id,attempts:2,count:1,exchangeIncluded:widget}),contentType:'application/json'});
     await form.locator('.feedback-close').press('Enter');await expect(button).toBeFocused();await expect(turn).toContainText(question);

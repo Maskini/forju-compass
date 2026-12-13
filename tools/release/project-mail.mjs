@@ -18,6 +18,6 @@ try{
   const retry=await send(true);assert.equal(retry.status,200);assert.deepEqual(await retry.json(),{accepted:true});
   const inbox=await (await fetch(receiver+'/inbox')).json();
   assert.equal(inbox.messages.length,1);assert.equal(inbox.attempts.length,2);
-  assert.deepEqual(inbox.messages[0].mail.to,['adam.maskini@forju.at']);assert.equal(inbox.messages[0].mail.text,draft);
+  assert.deepEqual(inbox.messages[0].mail.to,['team@example.test']);assert.equal(inbox.messages[0].mail.text,draft);
   console.log('PASS: no unconfirmed send; lost acknowledgement returned 502; retry accepted with one exact draft in the local receiver.');
 }finally{server.kill('SIGTERM')}

@@ -7,19 +7,20 @@ import {recordMailAcceptance} from "./mail-diagnostics";
 const labels = { incorrect_answer: "Falsche Antwort", technical_problem: "Technisches Problem", outdated_information: "Veraltete Information", other: "Sonstiges" };
 export class FeedbackConfigurationError extends Error {}
 export class FeedbackDeliveryError extends Error {}
-export function feedbackEmailConfig(env = process.env) {
+export function feedbackEmailConfig(env = process.env, form: "report" | "project" = "report") {
   const key = env.RESEND_API_KEY?.trim();
-  const from = env.FEEDBACK_FROM_EMAIL?.trim();
-  const to = env.FEEDBACK_TO_EMAIL?.trim();
-  // The operator chooses one approved inbox on the server. Never fall back or
-  // accept a recipient supplied by a visitor. Resend's sandbox can send only to
-  // the existing account-owner inbox, which is iCloud for this deployment.
-  const sandboxSender = Boolean(from && /@(?:[^@]+\.)?resend\.dev$/i.test(from));
-  const approvedRecipient = to === "adam.maskini@icloud.com" || to === "adam.maskini@forju.at";
-  const validRecipient = approvedRecipient && (!sandboxSender ||
-    (to === "adam.maskini@icloud.com" && from === "onboarding@resend.dev"));
-  if (!key || !from || !to || !z.email().safeParse(from).success || !validRecipient) {
-    throw new FeedbackConfigurationError("Configure RESEND_API_KEY, FEEDBACK_FROM_EMAIL (verified sender) and FEEDBACK_TO_EMAIL in the server environment.");
+  const project = form === "project";
+  const from = (project && env.PROJECT_FROM_EMAIL?.trim()) || env.FEEDBACK_FROM_EMAIL?.trim();
+  // Never send a report to the project inbox if the report route is missing.
+  const to = (project ? env.FEEDBACK_TO_EMAIL : env.REPORT_TO_EMAIL)?.trim();
+  const owner = env.RESEND_ACCOUNT_EMAIL?.trim();
+  const team = env.FORJU_APPROVED_EMAIL?.trim();
+  const sandbox = Boolean(from && /@(?:[^@]+\.)?resend\.dev$/i.test(from));
+  const approvedRecipient = to === team || (project && to === owner);
+  // Resend's test sender can only reach the registered account address.
+  const approved = approvedRecipient && (!sandbox || (from === "onboarding@resend.dev" && to === owner));
+  if (!key || !from || !to || !approved || !z.email().safeParse(from).success || !z.email().safeParse(to).success) {
+    throw new FeedbackConfigurationError("Configure the mail provider, sender and approved server recipient.");
   }
   return { key, from, to };
 }
